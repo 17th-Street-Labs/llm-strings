@@ -16,3 +16,5 @@ package-lock.json
 npm-shrinkwrap.json
 yarn.lock
 bun.lockb
+
+packages/spec/fixtures.json

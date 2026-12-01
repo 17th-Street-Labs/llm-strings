@@ -14,7 +14,7 @@
 
 **Parse, normalize, validate, and build portable `llm://` URLs across AI providers.**
 
-[Playground](https://elite-libs.github.io/llm-strings/index.html) · [Install](#install) · [Quick Start](#quick-start) · [Examples](#examples) · [Supported Providers](#supported-providers) · [API](#api-reference)
+[Playground](https://17th-street-labs.github.io/llm-strings/) · [Install](#install) · [Quick Start](#quick-start) · [Examples](#examples) · [Supported Providers](#supported-providers) · [API](#api-reference)
 
 </div>
 
@@ -23,10 +23,10 @@
 ![The parts of an LLM connection string](./assets/inline-url-diagram-dark.svg)
 
 ```css
-llm://openai/gpt-6.1-sol?effort=medium&maxTokens=2000
-llm://anthropic/claude-opus-5-5?cache=5m&effort=max
-llm://bedrock/anthropic.claude-sonnet-5-5?cache=1h&max=4096
-llm://openrouter/anthropic/claude-sonnet-5-5?cache=true&max=2000
+llm://openai/gpt-6.2-sol?effort=medium&maxTokens=2000
+llm://anthropic/claude-fable-5-2?cache=5m&effort=max
+llm://bedrock/global.anthropic.claude-fable-5-2?cache=1h&max=4096
+llm://openrouter/anthropic/claude-fable-5.2?max=2000
 ```
 
 Every LLM provider invented slightly different names for the same knobs:
@@ -40,10 +40,10 @@ it before you spend tokens, and build UI controls from the same metadata.
 Based on the [LLM Connection Strings](https://danlevy.net/llm-connection-strings/)
 proposal by Dan Levy. See the [draft IETF RFC for `llm://`](https://datatracker.ietf.org/doc/html/draft-levy-llm-uri-scheme-00).
 
-Current frontier models include GPT-6.1 Sol, Claude Haiku 5.5, Gemini 4 Argon,
-DeepSeek Flash, Kimi K3, GLM-5.3 (`zai`), and Mistral Large 4. Model IDs pass
-through without an allowlist. See the [October 20 model support audit](docs/model-support-2026-10-20.md)
-for verified native and gateway IDs, parameter rules, and official sources.
+Model IDs pass through without an allowlist. The
+[November model support audit](docs/model-support-2026-11-30.md) covers GPT-6.2,
+Claude Fable 5.2, Gemini 4 Neon and Hydrogen, Kimi K3.1 Pro, Qwen4 Max, and
+GLM-5.4, with links to provider documentation.
 
 ## Why developers use it
 
@@ -58,6 +58,14 @@ for verified native and gateway IDs, parameter rules, and official sources.
   sub-path imports for smaller bundles.
 
 ## Install
+
+Native ports provide parse, build, normalize, and validate against the same
+conformance fixtures. See the [Go](packages/go), [Python](packages/python),
+[Ruby](packages/ruby), and [Rust](packages/rust) package guides. Download the
+wheel, source distribution, gem, and crate from the
+[GitHub release](https://github.com/17th-Street-Labs/llm-strings/releases/tag/v1.11.0).
+
+### JavaScript and TypeScript
 
 The published library supports Node.js 20 and newer. Development uses Node.js
 24 (see `.nvmrc`); its Vitest 5 tooling requires Node.js 22.12 or newer. CI
@@ -142,7 +150,7 @@ llm://[label[:apiKey]@]host/model[?params]
 | `label`  | No       | App name or environment label     | `worker`                   |
 | `apiKey` | No       | API key in the password position  | `sk-proj-abc123`           |
 | `host`   | Yes      | Provider host or short alias      | `api.openai.com`, `openai` |
-| `model`  | Yes      | Model name, route, or provider ID | `gpt-6.1-sol`              |
+| `model`  | Yes      | Model name, route, or provider ID | `gpt-6.2-sol`              |
 | `params` | No       | Query-string generation settings  | `effort=medium&max=2000`   |
 
 Connection strings can include secrets, so treat values containing `apiKey` like
@@ -220,7 +228,7 @@ including options such as `order`, `sort=ttft`, and `caching=auto`.
 
 ```bash
 # OpenAI
-LLM_URL="llm://openai/gpt-6.1-sol?max=2000&effort=medium"
+LLM_URL="llm://openai/gpt-6.2-sol?max=2000&effort=medium"
 
 # Anthropic
 LLM_URL="llm://anthropic/claude-sonnet-5-5?cache=5m&max=2000"
@@ -237,7 +245,7 @@ import { parse } from "llm-strings";
 import { normalize } from "llm-strings/normalize";
 
 for (const value of [
-  "llm://openai/gpt-6.1-sol?max=2000&effort=medium",
+  "llm://openai/gpt-6.2-sol?max=2000&effort=medium",
   "llm://anthropic/claude-sonnet-5-5?cache=5m&max=2000",
   "llm://google/gemini-4-argon?cache=5m&max=2000",
 ]) {
@@ -375,8 +383,8 @@ are deliberately split into opt-in paths:
 import { parse } from "llm-strings";
 import { safeParse } from "llm-strings/safe";
 
-const raw = parse("llm://openai/gpt-6.1-sol?effort=high");
-const checked = safeParse("llm://openai/gpt-6.1-sol?effort=high");
+const raw = parse("llm://openai/gpt-6.2-sol?effort=high");
+const checked = safeParse("llm://openai/gpt-6.2-sol?effort=high");
 
 if (checked.success) {
   checked.config; // provider-normalized settings

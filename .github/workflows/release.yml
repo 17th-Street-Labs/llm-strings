@@ -72,6 +72,16 @@ jobs:
           mkdir -p "$RUNNER_TEMP/release"
           pnpm pack --pack-destination "$RUNNER_TEMP/release"
           echo "RELEASE_TARBALL=$RUNNER_TEMP/release/$RELEASE_PACKAGE-$RELEASE_VERSION.tgz" >> "$GITHUB_ENV"
+      - name: Build native packages
+        run: |
+          release_dir="$RUNNER_TEMP/release"
+          python3 -m venv "$RUNNER_TEMP/build-venv"
+          "$RUNNER_TEMP/build-venv/bin/pip" install build
+          "$RUNNER_TEMP/build-venv/bin/python" -m build --outdir "$release_dir" packages/python
+          (cd packages/ruby && gem build llm_strings.gemspec --output "$release_dir/llm_strings-$RELEASE_VERSION.gem")
+          cargo package --locked --manifest-path packages/rust/Cargo.toml
+          cp "packages/rust/target/package/llm-strings-$RELEASE_VERSION.crate" "$release_dir"
+          git archive --format=tar.gz --prefix="llm-strings-go-$RELEASE_VERSION/" HEAD:packages/go > "$release_dir/llm-strings-go-$RELEASE_VERSION.tar.gz"
       - name: Check npm publication
         id: npm
         run: |
@@ -99,8 +109,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$RELEASE_TAG" "$RELEASE_TARBALL" --repo "$GITHUB_REPOSITORY" --clobber
+            gh release upload "$RELEASE_TAG" "$RUNNER_TEMP/release/"* --repo "$GITHUB_REPOSITORY" --clobber
           else
-            gh release create "$RELEASE_TAG" "$RELEASE_TARBALL" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$RELEASE_TAG" --generate-notes
+            gh release create "$RELEASE_TAG" "$RUNNER_TEMP/release/"* --repo "$GITHUB_REPOSITORY" --verify-tag --title "$RELEASE_TAG" --generate-notes
           fi
           echo "Released $RELEASE_PACKAGE@$RELEASE_VERSION from $RELEASE_TAG" >> "$GITHUB_STEP_SUMMARY"

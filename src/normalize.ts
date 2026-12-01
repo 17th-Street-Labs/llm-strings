@@ -68,8 +68,8 @@ export function normalize(
       value,
     ]),
   ).effort;
-  const supportsNoReasoning = ["gpt-6-sol", "gpt-6-luna"].some((family) =>
-    modelMatchesFamily(config.model, family),
+  const supportsNoReasoning = ["gpt-6-sol", "gpt-6-luna", "gpt-6.1-terra"].some(
+    (family) => modelMatchesFamily(config.model, family),
   );
 
   for (const [rawKey, value] of Object.entries(config.params)) {
@@ -195,9 +195,15 @@ export function normalize(
     }
 
     const isGpt6Unsupported =
-      ["gpt-6-astra", "gpt-6.1-sol", "gpt-6-sol", "gpt-6-luna"].some((family) =>
-        modelMatchesFamily(config.model, family),
-      ) &&
+      [
+        "gpt-6-astra",
+        "gpt-6.1-sol",
+        "gpt-6.2-astra",
+        "gpt-6.2-sol",
+        "gpt-6-sol",
+        "gpt-6-luna",
+        "gpt-6.1-terra",
+      ].some((family) => modelMatchesFamily(config.model, family)) &&
       (key === "top_logprobs" || key === "logprobs");
 
     if (

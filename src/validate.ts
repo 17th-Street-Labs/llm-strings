@@ -72,6 +72,14 @@ function buildSubProviderKnownParams(
   return known;
 }
 
+function parseObjectType(value: string): unknown {
+  try {
+    return JSON.parse(value)?.type;
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * Validate an LLM connection string.
  *
@@ -140,6 +148,29 @@ export function validate(
     effectiveProvider === "moonshotai" &&
     modelMatchesFamily(config.model, "kimi-k3");
 
+  const isGemini4 =
+    (effectiveProvider === "google" || effectiveProvider === "google-vertex") &&
+    [
+      "gemini-4-argon",
+      "gemini-4-carbon",
+      "gemini-4-neon",
+      "gemini-4-hydrogen",
+    ].some((family) => modelMatchesFamily(config.model, family));
+  const supportsGeminiXHigh =
+    modelMatchesFamily(config.model, "gemini-4-neon") ||
+    modelMatchesFamily(config.model, "gemini-4-hydrogen");
+  const isClaude52 =
+    effectiveProvider === "anthropic" &&
+    [
+      "claude-fable-5-2",
+      "claude-fable-5.2",
+      "claude-mythos-5-2",
+      "claude-mythos-5.2",
+    ].some((family) => modelMatchesFamily(config.model, family));
+  const isTerra =
+    effectiveProvider === "openai" &&
+    modelMatchesFamily(config.model, "gpt-6.1-terra");
+
   for (const [key, value] of Object.entries(config.params)) {
     const subProviderSpecResult =
       subProvider && gatewayReverseMap
@@ -152,8 +183,8 @@ export function validate(
 
     if (
       effectiveProvider === "openai" &&
-      ["gpt-6-astra", "gpt-6.1-sol"].some((family) =>
-        modelMatchesFamily(config.model, family),
+      ["gpt-6-astra", "gpt-6.1-sol", "gpt-6.2-astra", "gpt-6.2-sol"].some(
+        (family) => modelMatchesFamily(config.model, family),
       ) &&
       key === "reasoning_effort" &&
       !["low", "medium", "high", "xhigh", "max"].includes(value)
@@ -167,18 +198,104 @@ export function validate(
       continue;
     }
 
+    if (isTerra && key === "reasoning_effort" && value === "minimal") {
+      issues.push({
+        param: key,
+        value,
+        message: 'GPT-6.1 Terra does not support "minimal" reasoning effort.',
+        severity: "error",
+      });
+      continue;
+    }
+
+    if (isGemini4) {
+      const canonical = subProviderSpecResult?.canonical ?? key;
+      if (
+        [
+          "thinkingLevel",
+          "reasoning_effort",
+          "thinking_level",
+          "effort",
+        ].includes(canonical)
+      ) {
+        if (
+          !["low", "medium", "high"].includes(value) &&
+          !(supportsGeminiXHigh && value === "xhigh")
+        ) {
+          issues.push({
+            param: key,
+            value,
+            message: supportsGeminiXHigh
+              ? "Gemini 4 thinking level must be low, medium, high, or xhigh for this model."
+              : "Gemini 4 thinking level must be low, medium, or high for this model.",
+            severity: "error",
+          });
+        }
+        continue;
+      }
+      if (
+        ["thinkingBudget", "thinking_budget"].includes(key) ||
+        (["maxOutputTokens", "max_tokens", "max_completion_tokens"].includes(
+          key,
+        ) &&
+          Number(value) > 1048576) ||
+        (supportsGeminiXHigh &&
+          ([
+            "frequencyPenalty",
+            "frequency_penalty",
+            "presencePenalty",
+            "presence_penalty",
+          ].includes(key) ||
+            (["candidateCount", "n"].includes(key) && Number(value) > 1)))
+      ) {
+        issues.push({
+          param: key,
+          value,
+          message: `Unsupported "${key}" for this Gemini 4 model.`,
+          severity: "error",
+        });
+        continue;
+      }
+    }
+
+    if (isClaude52) {
+      const setting =
+        key === "thinking" || key === "tool_choice"
+          ? parseObjectType(value)
+          : undefined;
+      if (
+        (key === "thinking" && setting !== "adaptive") ||
+        (key === "tool_choice" && setting !== "auto" && setting !== "none") ||
+        (key === "temperature" && Number(value) !== 1) ||
+        (key === "top_p" && Number(value) !== 0.99) ||
+        key === "top_k" ||
+        ((key === "max_tokens" || key === "max_completion_tokens") &&
+          Number(value) > 128000)
+      ) {
+        issues.push({
+          param: key,
+          value,
+          message: `Unsupported "${key}" for Claude Fable or Mythos 5.2.`,
+          severity: "error",
+        });
+        continue;
+      }
+    }
+
     if (
-      (effectiveProvider === "google" ||
-        effectiveProvider === "google-vertex") &&
-      modelMatchesFamily(config.model, "gemini-4-argon") &&
-      (key === "thinkingLevel" || key === "reasoning_effort") &&
-      !["low", "medium", "high"].includes(value)
+      provider === "alibaba" &&
+      modelMatchesFamily(config.model, "qwen4-max") &&
+      key === "thinking_budget" &&
+      (config.params.reasoning_effort !== undefined ||
+        !Number.isInteger(Number(value)) ||
+        Number(value) > 262144)
     ) {
       issues.push({
         param: key,
         value,
+        message:
+          "Qwen4 Max thinking budget must be an integer from 1 to 262144 and cannot be combined with reasoning effort.",
         severity: "error",
-        message: "Gemini 4 Argon thinking level must be low, medium, or high.",
       });
       continue;
     }

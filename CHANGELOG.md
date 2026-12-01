@@ -6,6 +6,14 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.11.0] — 2026-11-30
+
+### Added
+
+- Native Go, Python, Ruby, and Rust packages with shared provider data and cross-language conformance tests.
+- GPT-6.2 Astra and Sol, GPT-6.1 Terra, Claude Fable and Mythos 5.2, and Gemini 4 Carbon, Neon, and Hydrogen validation.
+- Qwen4 Max thinking budget validation and documented routes for Kimi K3.1 Pro and GLM-5.4.
+
 ### Added
 - Meta Model API provider support (`meta`, `api.meta.ai`) for Muse Spark 1.1 using OpenAI-compatible parameter normalization and AI SDK provider options.
 
