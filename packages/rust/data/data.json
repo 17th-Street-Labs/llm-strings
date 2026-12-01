@@ -1,0 +1,4284 @@
+{
+  "hostAliases": {
+    "openai": "api.openai.com",
+    "azure": "models.inference.ai.azure.com",
+    "anthropic": "api.anthropic.com",
+    "google": "generativelanguage.googleapis.com",
+    "google-vertex": "aiplatform.googleapis.com",
+    "aistudio": "generativelanguage.googleapis.com",
+    "mistral": "api.mistral.ai",
+    "cohere": "api.cohere.com",
+    "bedrock": "bedrock-runtime.us-east-1.amazonaws.com",
+    "openrouter": "openrouter.ai",
+    "vercel": "gateway.ai.vercel.app",
+    "meta": "api.meta.ai",
+    "alibaba": "dashscope-intl.aliyuncs.com",
+    "alibabacloud": "dashscope-intl.aliyuncs.com",
+    "dashscope": "dashscope-intl.aliyuncs.com",
+    "groq": "api.groq.com",
+    "fal": "fal.run",
+    "fireworks": "api.fireworks.ai",
+    "fireworksai": "api.fireworks.ai",
+    "black-forest-labs": "api.bfl.ai",
+    "bfl": "api.bfl.ai",
+    "deepseek": "api.deepseek.com",
+    "zai": "api.z.ai",
+    "moonshotai": "api.moonshot.ai",
+    "moonshot": "api.moonshot.ai",
+    "perplexity": "api.perplexity.ai",
+    "venice": "api.venice.ai",
+    "parasail": "api.parasail.io",
+    "deepinfra": "api.deepinfra.com",
+    "atlascloud": "api.atlascloud.ai",
+    "novita": "api.novita.ai",
+    "novitaai": "api.novita.ai",
+    "grok": "api.x.ai",
+    "xai": "api.x.ai",
+    "together": "api.together.xyz",
+    "togetherai": "api.together.xyz",
+    "cerebras": "api.cerebras.ai",
+    "replicate": "api.replicate.com",
+    "prodia": "api.prodia.com",
+    "luma": "api.lumalabs.ai",
+    "bytedance": "ark.cn-beijing.volces.com",
+    "kling": "api.klingai.com",
+    "elevenlabs": "api.elevenlabs.io",
+    "assemblyai": "api.assemblyai.com",
+    "deepgram": "api.deepgram.com",
+    "gladia": "api.gladia.io",
+    "lmnt": "api.lmnt.com",
+    "hume": "api.hume.ai",
+    "revai": "api.rev.ai",
+    "baseten": "api.baseten.co",
+    "huggingface": "api-inference.huggingface.co",
+    "wandb": "api.inference.wandb.ai",
+    "weightsandbiases": "api.inference.wandb.ai",
+    "baidu": "qianfan.baidubce.com",
+    "qianfan": "qianfan.baidubce.com",
+    "vertex": "aiplatform.googleapis.com",
+    "xiaomi": "api.xiaomimimo.com",
+    "minimax": "api.minimax.io"
+  },
+  "paramAliases": {
+    "temp": "temperature",
+    "max": "max_tokens",
+    "max_out": "max_tokens",
+    "max_output": "max_tokens",
+    "max_output_tokens": "max_tokens",
+    "maxOutputTokens": "max_tokens",
+    "maxTokens": "max_tokens",
+    "topp": "top_p",
+    "topP": "top_p",
+    "nucleus": "top_p",
+    "topk": "top_k",
+    "topK": "top_k",
+    "freq": "frequency_penalty",
+    "freq_penalty": "frequency_penalty",
+    "frequencyPenalty": "frequency_penalty",
+    "repetition_penalty": "frequency_penalty",
+    "pres": "presence_penalty",
+    "pres_penalty": "presence_penalty",
+    "presencePenalty": "presence_penalty",
+    "stop_sequences": "stop",
+    "stopSequences": "stop",
+    "stop_sequence": "stop",
+    "random_seed": "seed",
+    "randomSeed": "seed",
+    "candidateCount": "n",
+    "candidate_count": "n",
+    "num_completions": "n",
+    "reasoning_effort": "effort",
+    "reasoningEffort": "effort",
+    "reasoning": "effort",
+    "thinking_effort": "effort",
+    "thinkingEffort": "effort",
+    "cache_control": "cache",
+    "cacheControl": "cache",
+    "cachePoint": "cache",
+    "cache_point": "cache",
+    "minP": "min_p",
+    "repetitionPenalty": "repetition_penalty",
+    "responseFormat": "response_format",
+    "toolChoice": "tool_choice",
+    "parallelToolCalls": "parallel_tool_calls",
+    "topLogprobs": "top_logprobs",
+    "includeReasoning": "include_reasoning",
+    "zeroDataRetention": "zero_data_retention",
+    "disallowPromptTraining": "disallow_prompt_training",
+    "hipaaCompliant": "hipaa_compliant",
+    "quotaEntityId": "quota_entity_id",
+    "providerTimeouts": "provider_timeouts"
+  },
+  "providerDefinitions": {
+    "openai": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "max_tokens",
+        "max_completion_tokens": "max_completion_tokens",
+        "top_p": "top_p",
+        "frequency_penalty": "frequency_penalty",
+        "presence_penalty": "presence_penalty",
+        "stop": "stop",
+        "n": "n",
+        "seed": "seed",
+        "stream": "stream",
+        "effort": "reasoning_effort",
+        "response_format": "response_format",
+        "tools": "tools",
+        "tool_choice": "tool_choice",
+        "logit_bias": "logit_bias",
+        "logprobs": "logprobs",
+        "top_logprobs": "top_logprobs",
+        "parallel_tool_calls": "parallel_tool_calls",
+        "user": "user",
+        "service_tier": "service_tier",
+        "verbosity": "verbosity"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "max_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "max_completion_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum completion tokens (reasoning models)"
+        },
+        "top_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "frequency_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presence_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stop": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "n": {
+          "type": "number",
+          "min": 1,
+          "default": 1,
+          "description": "Completions count"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium",
+          "description": "Reasoning effort"
+        },
+        "response_format": {
+          "type": "json",
+          "description": "Structured response format"
+        },
+        "tools": {
+          "type": "json",
+          "description": "Tool definitions"
+        },
+        "tool_choice": {
+          "type": "json",
+          "description": "Tool selection mode or object"
+        },
+        "logit_bias": {
+          "type": "json",
+          "description": "Token logit bias map"
+        },
+        "logprobs": {
+          "type": "boolean",
+          "description": "Return token log probabilities"
+        },
+        "top_logprobs": {
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "description": "Number of most likely tokens to return"
+        },
+        "parallel_tool_calls": {
+          "type": "boolean",
+          "description": "Allow parallel tool calls"
+        },
+        "user": {
+          "type": "string",
+          "description": "End-user identifier"
+        },
+        "service_tier": {
+          "type": "string",
+          "values": [
+            "auto",
+            "default",
+            "flex",
+            "priority",
+            "ultrafast"
+          ],
+          "description": "Processing service tier"
+        },
+        "verbosity": {
+          "type": "string",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Response verbosity"
+        }
+      }
+    },
+    "azure": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "max_tokens",
+        "max_completion_tokens": "max_completion_tokens",
+        "top_p": "top_p",
+        "top_k": "top_k",
+        "frequency_penalty": "frequency_penalty",
+        "presence_penalty": "presence_penalty",
+        "stop": "stop",
+        "n": "n",
+        "seed": "seed",
+        "stream": "stream",
+        "effort": "reasoning_effort",
+        "min_p": "min_p",
+        "repetition_penalty": "repetition_penalty",
+        "response_format": "response_format",
+        "tools": "tools",
+        "tool_choice": "tool_choice",
+        "logit_bias": "logit_bias",
+        "logprobs": "logprobs",
+        "top_logprobs": "top_logprobs",
+        "parallel_tool_calls": "parallel_tool_calls",
+        "structured_outputs": "structured_outputs",
+        "verbosity": "verbosity",
+        "user": "user",
+        "include_reasoning": "include_reasoning"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "max_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "max_completion_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum completion tokens (reasoning models)"
+        },
+        "top_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "top_k": {
+          "type": "number",
+          "min": 0,
+          "default": 40,
+          "description": "Top-K sampling"
+        },
+        "frequency_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presence_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stop": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "n": {
+          "type": "number",
+          "min": 1,
+          "default": 1,
+          "description": "Completions count"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium",
+          "description": "Reasoning effort"
+        },
+        "min_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "description": "Minimum token probability sampling"
+        },
+        "repetition_penalty": {
+          "type": "number",
+          "min": 0,
+          "description": "Token repetition penalty"
+        },
+        "response_format": {
+          "type": "json",
+          "description": "Structured response format"
+        },
+        "tools": {
+          "type": "json",
+          "description": "Tool definitions"
+        },
+        "tool_choice": {
+          "type": "json",
+          "description": "Tool selection mode or object"
+        },
+        "logit_bias": {
+          "type": "json",
+          "description": "Token logit bias map"
+        },
+        "logprobs": {
+          "type": "boolean",
+          "description": "Return token log probabilities"
+        },
+        "top_logprobs": {
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "description": "Number of most likely tokens to return"
+        },
+        "parallel_tool_calls": {
+          "type": "boolean",
+          "description": "Allow parallel tool calls"
+        },
+        "structured_outputs": {
+          "type": "boolean",
+          "description": "Require structured output support"
+        },
+        "verbosity": {
+          "type": "string",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Response verbosity"
+        },
+        "user": {
+          "type": "string",
+          "description": "End-user identifier"
+        },
+        "include_reasoning": {
+          "type": "boolean",
+          "description": "Include reasoning in the response"
+        }
+      }
+    },
+    "anthropic": {
+      "params": {
+        "thinking": "thinking",
+        "tool_choice": "tool_choice",
+        "temperature": "temperature",
+        "max_tokens": "max_tokens",
+        "top_p": "top_p",
+        "top_k": "top_k",
+        "stop": "stop_sequences",
+        "stream": "stream",
+        "effort": "effort",
+        "cache": "cache_control",
+        "cache_ttl": "cache_ttl"
+      },
+      "specs": {
+        "thinking": {
+          "type": "string",
+          "description": "JSON thinking configuration"
+        },
+        "tool_choice": {
+          "type": "string",
+          "description": "JSON tool selection"
+        },
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "max_tokens": {
+          "type": "number",
+          "min": 0,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "top_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "top_k": {
+          "type": "number",
+          "min": 0,
+          "default": 40,
+          "description": "Top-K sampling"
+        },
+        "stop_sequences": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "effort": {
+          "type": "string",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "low",
+          "description": "Thinking effort"
+        },
+        "cache_control": {
+          "type": "string",
+          "values": [
+            "ephemeral"
+          ],
+          "default": "ephemeral",
+          "description": "Cache control"
+        },
+        "cache_ttl": {
+          "type": "string",
+          "values": [
+            "5m",
+            "1h"
+          ],
+          "default": "5m",
+          "description": "Cache TTL"
+        }
+      },
+      "cacheValue": "ephemeral",
+      "cacheTtls": [
+        "5m",
+        "1h"
+      ]
+    },
+    "google": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "maxOutputTokens",
+        "top_p": "topP",
+        "top_k": "topK",
+        "frequency_penalty": "frequencyPenalty",
+        "presence_penalty": "presencePenalty",
+        "stop": "stopSequences",
+        "n": "candidateCount",
+        "stream": "stream",
+        "seed": "seed",
+        "responseMimeType": "responseMimeType",
+        "responseSchema": "responseSchema",
+        "effort": "thinkingLevel",
+        "thinking_level": "thinkingLevel",
+        "thinking_budget": "thinkingBudget",
+        "include_thoughts": "includeThoughts"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "maxOutputTokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "topP": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "topK": {
+          "type": "number",
+          "min": 0,
+          "default": 40,
+          "description": "Top-K sampling"
+        },
+        "frequencyPenalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presencePenalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stopSequences": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "candidateCount": {
+          "type": "number",
+          "min": 1,
+          "default": 1,
+          "description": "Candidate count"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "responseMimeType": {
+          "type": "string",
+          "description": "Response MIME type"
+        },
+        "responseSchema": {
+          "type": "string",
+          "description": "Response schema"
+        },
+        "thinkingLevel": {
+          "type": "string",
+          "values": [
+            "minimal",
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Gemini thinking level"
+        },
+        "thinkingBudget": {
+          "type": "number",
+          "min": 0,
+          "description": "Gemini thinking token budget"
+        },
+        "includeThoughts": {
+          "type": "boolean",
+          "description": "Include Gemini thought summaries"
+        }
+      }
+    },
+    "google-vertex": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "maxOutputTokens",
+        "top_p": "topP",
+        "top_k": "topK",
+        "frequency_penalty": "frequencyPenalty",
+        "presence_penalty": "presencePenalty",
+        "stop": "stopSequences",
+        "n": "candidateCount",
+        "stream": "stream",
+        "seed": "seed",
+        "responseMimeType": "responseMimeType",
+        "responseSchema": "responseSchema",
+        "effort": "thinkingLevel",
+        "thinking_level": "thinkingLevel",
+        "thinking_budget": "thinkingBudget",
+        "include_thoughts": "includeThoughts"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "maxOutputTokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "topP": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "topK": {
+          "type": "number",
+          "min": 0,
+          "default": 40,
+          "description": "Top-K sampling"
+        },
+        "frequencyPenalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presencePenalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stopSequences": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "candidateCount": {
+          "type": "number",
+          "min": 1,
+          "default": 1,
+          "description": "Candidate count"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "responseMimeType": {
+          "type": "string",
+          "description": "Response MIME type"
+        },
+        "responseSchema": {
+          "type": "string",
+          "description": "Response schema"
+        },
+        "thinkingLevel": {
+          "type": "string",
+          "values": [
+            "minimal",
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Gemini thinking level"
+        },
+        "thinkingBudget": {
+          "type": "number",
+          "min": 0,
+          "description": "Gemini thinking token budget"
+        },
+        "includeThoughts": {
+          "type": "boolean",
+          "description": "Include Gemini thought summaries"
+        }
+      }
+    },
+    "mistral": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "max_tokens",
+        "top_p": "top_p",
+        "frequency_penalty": "frequency_penalty",
+        "presence_penalty": "presence_penalty",
+        "stop": "stop",
+        "n": "n",
+        "seed": "random_seed",
+        "stream": "stream",
+        "safe_prompt": "safe_prompt",
+        "min_tokens": "min_tokens"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "max_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "top_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "frequency_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presence_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stop": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "n": {
+          "type": "number",
+          "min": 1,
+          "default": 1,
+          "description": "Completions count"
+        },
+        "random_seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "safe_prompt": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable safe prompt"
+        },
+        "min_tokens": {
+          "type": "number",
+          "min": 0,
+          "default": 0,
+          "description": "Minimum tokens"
+        }
+      }
+    },
+    "cohere": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "max_tokens",
+        "top_p": "p",
+        "top_k": "k",
+        "frequency_penalty": "frequency_penalty",
+        "presence_penalty": "presence_penalty",
+        "stop": "stop_sequences",
+        "stream": "stream",
+        "seed": "seed"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "max_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "p": {
+          "type": "number",
+          "min": 0.01,
+          "max": 0.99,
+          "default": 0.75,
+          "description": "Nucleus sampling (p)"
+        },
+        "k": {
+          "type": "number",
+          "min": 0,
+          "max": 500,
+          "default": 0,
+          "description": "Top-K sampling (k)"
+        },
+        "frequency_penalty": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presence_penalty": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stop_sequences": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        }
+      }
+    },
+    "bedrock": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "maxTokens",
+        "top_p": "topP",
+        "top_k": "topK",
+        "stop": "stopSequences",
+        "stream": "stream",
+        "cache": "cache_control",
+        "cache_ttl": "cache_ttl"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "maxTokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "topP": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "topK": {
+          "type": "number",
+          "min": 0,
+          "default": 40,
+          "description": "Top-K sampling"
+        },
+        "stopSequences": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "cache_control": {
+          "type": "string",
+          "values": [
+            "ephemeral"
+          ],
+          "default": "ephemeral",
+          "description": "Cache control"
+        },
+        "cache_ttl": {
+          "type": "string",
+          "values": [
+            "5m",
+            "1h"
+          ],
+          "default": "5m",
+          "description": "Cache TTL"
+        }
+      },
+      "cacheValue": "ephemeral",
+      "cacheTtls": [
+        "5m",
+        "1h"
+      ]
+    },
+    "openrouter": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "max_tokens",
+        "max_completion_tokens": "max_completion_tokens",
+        "top_p": "top_p",
+        "top_k": "top_k",
+        "frequency_penalty": "frequency_penalty",
+        "presence_penalty": "presence_penalty",
+        "stop": "stop",
+        "n": "n",
+        "seed": "seed",
+        "stream": "stream",
+        "effort": "reasoning_effort",
+        "min_p": "min_p",
+        "repetition_penalty": "repetition_penalty",
+        "response_format": "response_format",
+        "tools": "tools",
+        "tool_choice": "tool_choice",
+        "logit_bias": "logit_bias",
+        "logprobs": "logprobs",
+        "top_logprobs": "top_logprobs",
+        "parallel_tool_calls": "parallel_tool_calls",
+        "structured_outputs": "structured_outputs",
+        "verbosity": "verbosity",
+        "user": "user",
+        "include_reasoning": "include_reasoning",
+        "provider": "provider",
+        "provider.order": "provider.order",
+        "provider.only": "provider.only",
+        "provider.ignore": "provider.ignore",
+        "provider.allow_fallbacks": "provider.allow_fallbacks",
+        "provider.require_parameters": "provider.require_parameters",
+        "provider.data_collection": "provider.data_collection",
+        "provider.zdr": "provider.zdr",
+        "provider.enforce_distillable_text": "provider.enforce_distillable_text",
+        "provider.quantizations": "provider.quantizations",
+        "provider.sort": "provider.sort",
+        "provider.preferred_min_throughput": "provider.preferred_min_throughput",
+        "provider.preferred_max_latency": "provider.preferred_max_latency",
+        "provider.max_price": "provider.max_price",
+        "transforms": "transforms",
+        "plugins": "plugins"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "max_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "max_completion_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum completion tokens (reasoning models)"
+        },
+        "top_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "top_k": {
+          "type": "number",
+          "min": 0,
+          "default": 40,
+          "description": "Top-K sampling"
+        },
+        "frequency_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presence_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stop": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "n": {
+          "type": "number",
+          "min": 1,
+          "default": 1,
+          "description": "Completions count"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium",
+          "description": "Reasoning effort"
+        },
+        "min_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "description": "Minimum token probability sampling"
+        },
+        "repetition_penalty": {
+          "type": "number",
+          "min": 0,
+          "description": "Token repetition penalty"
+        },
+        "response_format": {
+          "type": "json",
+          "description": "Structured response format"
+        },
+        "tools": {
+          "type": "json",
+          "description": "Tool definitions"
+        },
+        "tool_choice": {
+          "type": "json",
+          "description": "Tool selection mode or object"
+        },
+        "logit_bias": {
+          "type": "json",
+          "description": "Token logit bias map"
+        },
+        "logprobs": {
+          "type": "boolean",
+          "description": "Return token log probabilities"
+        },
+        "top_logprobs": {
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "description": "Number of most likely tokens to return"
+        },
+        "parallel_tool_calls": {
+          "type": "boolean",
+          "description": "Allow parallel tool calls"
+        },
+        "structured_outputs": {
+          "type": "boolean",
+          "description": "Require structured output support"
+        },
+        "verbosity": {
+          "type": "string",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Response verbosity"
+        },
+        "user": {
+          "type": "string",
+          "description": "End-user identifier"
+        },
+        "include_reasoning": {
+          "type": "boolean",
+          "description": "Include reasoning in the response"
+        },
+        "provider": {
+          "type": "string",
+          "description": "Provider routing preferences"
+        },
+        "provider.order": {
+          "type": "string",
+          "description": "Provider order"
+        },
+        "provider.only": {
+          "type": "string",
+          "description": "Provider allowlist"
+        },
+        "provider.ignore": {
+          "type": "string",
+          "description": "Provider blocklist"
+        },
+        "provider.allow_fallbacks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Allow fallback providers"
+        },
+        "provider.require_parameters": {
+          "type": "boolean",
+          "default": false,
+          "description": "Only route to providers that support all request params"
+        },
+        "provider.data_collection": {
+          "type": "string",
+          "values": [
+            "allow",
+            "deny"
+          ],
+          "default": "allow",
+          "description": "Provider data collection policy"
+        },
+        "provider.zdr": {
+          "type": "boolean",
+          "description": "Require zero data retention providers"
+        },
+        "provider.enforce_distillable_text": {
+          "type": "boolean",
+          "description": "Require providers that allow text distillation"
+        },
+        "provider.quantizations": {
+          "type": "string",
+          "description": "Allowed provider quantization levels"
+        },
+        "provider.sort": {
+          "type": "string",
+          "values": [
+            "price",
+            "throughput",
+            "latency",
+            "cost",
+            "ttft",
+            "tps"
+          ],
+          "description": "Provider sort strategy"
+        },
+        "provider.preferred_min_throughput": {
+          "type": "number",
+          "min": 0,
+          "description": "Preferred minimum provider throughput"
+        },
+        "provider.preferred_max_latency": {
+          "type": "number",
+          "min": 0,
+          "description": "Preferred maximum provider latency"
+        },
+        "provider.max_price": {
+          "type": "string",
+          "description": "Maximum provider price filter"
+        },
+        "transforms": {
+          "type": "string",
+          "description": "Legacy OpenRouter message transforms"
+        },
+        "plugins": {
+          "type": "string",
+          "description": "OpenRouter request plugins"
+        }
+      }
+    },
+    "vercel": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "max_tokens",
+        "max_completion_tokens": "max_completion_tokens",
+        "top_p": "top_p",
+        "top_k": "top_k",
+        "frequency_penalty": "frequency_penalty",
+        "presence_penalty": "presence_penalty",
+        "stop": "stop",
+        "n": "n",
+        "seed": "seed",
+        "stream": "stream",
+        "effort": "reasoning_effort",
+        "min_p": "min_p",
+        "repetition_penalty": "repetition_penalty",
+        "response_format": "response_format",
+        "tools": "tools",
+        "tool_choice": "tool_choice",
+        "logit_bias": "logit_bias",
+        "logprobs": "logprobs",
+        "top_logprobs": "top_logprobs",
+        "parallel_tool_calls": "parallel_tool_calls",
+        "structured_outputs": "structured_outputs",
+        "verbosity": "verbosity",
+        "user": "user",
+        "include_reasoning": "include_reasoning",
+        "order": "order",
+        "only": "only",
+        "models": "models",
+        "tags": "tags",
+        "sort": "sort",
+        "caching": "caching",
+        "byok": "byok",
+        "zero_data_retention": "zero_data_retention",
+        "disallow_prompt_training": "disallow_prompt_training",
+        "hipaa_compliant": "hipaa_compliant",
+        "quota_entity_id": "quota_entity_id",
+        "provider_timeouts": "provider_timeouts"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "max_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "max_completion_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum completion tokens (reasoning models)"
+        },
+        "top_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "top_k": {
+          "type": "number",
+          "min": 0,
+          "default": 40,
+          "description": "Top-K sampling"
+        },
+        "frequency_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presence_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stop": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "n": {
+          "type": "number",
+          "min": 1,
+          "default": 1,
+          "description": "Completions count"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium",
+          "description": "Reasoning effort"
+        },
+        "min_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "description": "Minimum token probability sampling"
+        },
+        "repetition_penalty": {
+          "type": "number",
+          "min": 0,
+          "description": "Token repetition penalty"
+        },
+        "response_format": {
+          "type": "json",
+          "description": "Structured response format"
+        },
+        "tools": {
+          "type": "json",
+          "description": "Tool definitions"
+        },
+        "tool_choice": {
+          "type": "json",
+          "description": "Tool selection mode or object"
+        },
+        "logit_bias": {
+          "type": "json",
+          "description": "Token logit bias map"
+        },
+        "logprobs": {
+          "type": "boolean",
+          "description": "Return token log probabilities"
+        },
+        "top_logprobs": {
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "description": "Number of most likely tokens to return"
+        },
+        "parallel_tool_calls": {
+          "type": "boolean",
+          "description": "Allow parallel tool calls"
+        },
+        "structured_outputs": {
+          "type": "boolean",
+          "description": "Require structured output support"
+        },
+        "verbosity": {
+          "type": "string",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Response verbosity"
+        },
+        "user": {
+          "type": "string",
+          "description": "Gateway usage user identifier"
+        },
+        "include_reasoning": {
+          "type": "boolean",
+          "description": "Include reasoning in the response"
+        },
+        "order": {
+          "type": "string[]",
+          "description": "Gateway provider order"
+        },
+        "only": {
+          "type": "string[]",
+          "description": "Gateway provider allowlist"
+        },
+        "models": {
+          "type": "string[]",
+          "description": "Gateway fallback models"
+        },
+        "tags": {
+          "type": "string[]",
+          "description": "Gateway usage tags"
+        },
+        "sort": {
+          "type": "string",
+          "values": [
+            "cost",
+            "ttft",
+            "tps"
+          ],
+          "description": "Gateway provider sort strategy"
+        },
+        "caching": {
+          "type": "string",
+          "values": [
+            "auto"
+          ],
+          "description": "Gateway automatic caching strategy"
+        },
+        "byok": {
+          "type": "json",
+          "description": "Gateway BYOK credentials"
+        },
+        "zero_data_retention": {
+          "type": "boolean",
+          "description": "Gateway zero data retention routing"
+        },
+        "disallow_prompt_training": {
+          "type": "boolean",
+          "description": "Gateway prompt training opt-out routing"
+        },
+        "hipaa_compliant": {
+          "type": "boolean",
+          "description": "Gateway HIPAA-compliant routing"
+        },
+        "quota_entity_id": {
+          "type": "string",
+          "description": "Gateway quota entity identifier"
+        },
+        "provider_timeouts": {
+          "type": "json",
+          "description": "Gateway provider timeouts"
+        }
+      }
+    },
+    "xai": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "max_tokens",
+        "max_completion_tokens": "max_completion_tokens",
+        "top_p": "top_p",
+        "top_k": "top_k",
+        "frequency_penalty": "frequency_penalty",
+        "presence_penalty": "presence_penalty",
+        "stop": "stop",
+        "n": "n",
+        "seed": "seed",
+        "stream": "stream",
+        "effort": "reasoning_effort",
+        "min_p": "min_p",
+        "repetition_penalty": "repetition_penalty",
+        "response_format": "response_format",
+        "tools": "tools",
+        "tool_choice": "tool_choice",
+        "logit_bias": "logit_bias",
+        "logprobs": "logprobs",
+        "top_logprobs": "top_logprobs",
+        "parallel_tool_calls": "parallel_tool_calls",
+        "structured_outputs": "structured_outputs",
+        "verbosity": "verbosity",
+        "user": "user",
+        "include_reasoning": "include_reasoning"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "max_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "max_completion_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum completion tokens (reasoning models)"
+        },
+        "top_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "top_k": {
+          "type": "number",
+          "min": 0,
+          "default": 40,
+          "description": "Top-K sampling"
+        },
+        "frequency_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presence_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stop": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "n": {
+          "type": "number",
+          "min": 1,
+          "default": 1,
+          "description": "Completions count"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium",
+          "description": "Reasoning effort"
+        },
+        "min_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "description": "Minimum token probability sampling"
+        },
+        "repetition_penalty": {
+          "type": "number",
+          "min": 0,
+          "description": "Token repetition penalty"
+        },
+        "response_format": {
+          "type": "json",
+          "description": "Structured response format"
+        },
+        "tools": {
+          "type": "json",
+          "description": "Tool definitions"
+        },
+        "tool_choice": {
+          "type": "json",
+          "description": "Tool selection mode or object"
+        },
+        "logit_bias": {
+          "type": "json",
+          "description": "Token logit bias map"
+        },
+        "logprobs": {
+          "type": "boolean",
+          "description": "Return token log probabilities"
+        },
+        "top_logprobs": {
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "description": "Number of most likely tokens to return"
+        },
+        "parallel_tool_calls": {
+          "type": "boolean",
+          "description": "Allow parallel tool calls"
+        },
+        "structured_outputs": {
+          "type": "boolean",
+          "description": "Require structured output support"
+        },
+        "verbosity": {
+          "type": "string",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Response verbosity"
+        },
+        "user": {
+          "type": "string",
+          "description": "End-user identifier"
+        },
+        "include_reasoning": {
+          "type": "boolean",
+          "description": "Include reasoning in the response"
+        }
+      }
+    },
+    "meta": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "max_tokens",
+        "max_completion_tokens": "max_completion_tokens",
+        "top_p": "top_p",
+        "top_k": "top_k",
+        "frequency_penalty": "frequency_penalty",
+        "presence_penalty": "presence_penalty",
+        "stop": "stop",
+        "n": "n",
+        "seed": "seed",
+        "stream": "stream",
+        "effort": "reasoning_effort",
+        "min_p": "min_p",
+        "repetition_penalty": "repetition_penalty",
+        "response_format": "response_format",
+        "tools": "tools",
+        "tool_choice": "tool_choice",
+        "logit_bias": "logit_bias",
+        "logprobs": "logprobs",
+        "top_logprobs": "top_logprobs",
+        "parallel_tool_calls": "parallel_tool_calls",
+        "structured_outputs": "structured_outputs",
+        "verbosity": "verbosity",
+        "user": "user",
+        "include_reasoning": "include_reasoning"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "max_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "max_completion_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum completion tokens (reasoning models)"
+        },
+        "top_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "top_k": {
+          "type": "number",
+          "min": 0,
+          "default": 40,
+          "description": "Top-K sampling"
+        },
+        "frequency_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presence_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stop": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "n": {
+          "type": "number",
+          "min": 1,
+          "default": 1,
+          "description": "Completions count"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium",
+          "description": "Reasoning effort"
+        },
+        "min_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "description": "Minimum token probability sampling"
+        },
+        "repetition_penalty": {
+          "type": "number",
+          "min": 0,
+          "description": "Token repetition penalty"
+        },
+        "response_format": {
+          "type": "json",
+          "description": "Structured response format"
+        },
+        "tools": {
+          "type": "json",
+          "description": "Tool definitions"
+        },
+        "tool_choice": {
+          "type": "json",
+          "description": "Tool selection mode or object"
+        },
+        "logit_bias": {
+          "type": "json",
+          "description": "Token logit bias map"
+        },
+        "logprobs": {
+          "type": "boolean",
+          "description": "Return token log probabilities"
+        },
+        "top_logprobs": {
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "description": "Number of most likely tokens to return"
+        },
+        "parallel_tool_calls": {
+          "type": "boolean",
+          "description": "Allow parallel tool calls"
+        },
+        "structured_outputs": {
+          "type": "boolean",
+          "description": "Require structured output support"
+        },
+        "verbosity": {
+          "type": "string",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Response verbosity"
+        },
+        "user": {
+          "type": "string",
+          "description": "End-user identifier"
+        },
+        "include_reasoning": {
+          "type": "boolean",
+          "description": "Include reasoning in the response"
+        }
+      }
+    },
+    "groq": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "max_tokens",
+        "max_completion_tokens": "max_completion_tokens",
+        "top_p": "top_p",
+        "top_k": "top_k",
+        "frequency_penalty": "frequency_penalty",
+        "presence_penalty": "presence_penalty",
+        "stop": "stop",
+        "n": "n",
+        "seed": "seed",
+        "stream": "stream",
+        "effort": "reasoning_effort",
+        "min_p": "min_p",
+        "repetition_penalty": "repetition_penalty",
+        "response_format": "response_format",
+        "tools": "tools",
+        "tool_choice": "tool_choice",
+        "logit_bias": "logit_bias",
+        "logprobs": "logprobs",
+        "top_logprobs": "top_logprobs",
+        "parallel_tool_calls": "parallel_tool_calls",
+        "structured_outputs": "structured_outputs",
+        "verbosity": "verbosity",
+        "user": "user",
+        "include_reasoning": "include_reasoning"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "max_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "max_completion_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum completion tokens (reasoning models)"
+        },
+        "top_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "top_k": {
+          "type": "number",
+          "min": 0,
+          "default": 40,
+          "description": "Top-K sampling"
+        },
+        "frequency_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presence_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stop": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "n": {
+          "type": "number",
+          "min": 1,
+          "default": 1,
+          "description": "Completions count"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium",
+          "description": "Reasoning effort"
+        },
+        "min_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "description": "Minimum token probability sampling"
+        },
+        "repetition_penalty": {
+          "type": "number",
+          "min": 0,
+          "description": "Token repetition penalty"
+        },
+        "response_format": {
+          "type": "json",
+          "description": "Structured response format"
+        },
+        "tools": {
+          "type": "json",
+          "description": "Tool definitions"
+        },
+        "tool_choice": {
+          "type": "json",
+          "description": "Tool selection mode or object"
+        },
+        "logit_bias": {
+          "type": "json",
+          "description": "Token logit bias map"
+        },
+        "logprobs": {
+          "type": "boolean",
+          "description": "Return token log probabilities"
+        },
+        "top_logprobs": {
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "description": "Number of most likely tokens to return"
+        },
+        "parallel_tool_calls": {
+          "type": "boolean",
+          "description": "Allow parallel tool calls"
+        },
+        "structured_outputs": {
+          "type": "boolean",
+          "description": "Require structured output support"
+        },
+        "verbosity": {
+          "type": "string",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Response verbosity"
+        },
+        "user": {
+          "type": "string",
+          "description": "End-user identifier"
+        },
+        "include_reasoning": {
+          "type": "boolean",
+          "description": "Include reasoning in the response"
+        }
+      }
+    },
+    "fal": {
+      "params": {
+        "prompt": "prompt",
+        "negative_prompt": "negative_prompt",
+        "seed": "seed",
+        "image_size": "image_size",
+        "aspect_ratio": "aspect_ratio",
+        "output_format": "output_format",
+        "width": "width",
+        "height": "height",
+        "num_images": "num_images",
+        "enable_safety_checker": "enable_safety_checker",
+        "enable_safety_checks": "enable_safety_checks",
+        "enable_prompt_expansion": "enable_prompt_expansion",
+        "expand_prompt": "expand_prompt"
+      },
+      "specs": {
+        "prompt": {
+          "type": "string",
+          "description": "Prompt"
+        },
+        "negative_prompt": {
+          "type": "string",
+          "description": "Negative prompt"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "image_size": {
+          "type": "string",
+          "description": "Output image size"
+        },
+        "aspect_ratio": {
+          "type": "string",
+          "description": "Output aspect ratio"
+        },
+        "output_format": {
+          "type": "string",
+          "values": [
+            "jpeg",
+            "jpg",
+            "png",
+            "webp",
+            "gif"
+          ],
+          "description": "Output image format"
+        },
+        "width": {
+          "type": "number",
+          "min": 1,
+          "description": "Image width"
+        },
+        "height": {
+          "type": "number",
+          "min": 1,
+          "description": "Image height"
+        },
+        "num_images": {
+          "type": "number",
+          "min": 1,
+          "description": "Number of images to generate"
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "description": "Enable safety checker"
+        },
+        "enable_safety_checks": {
+          "type": "boolean",
+          "description": "Enable safety checker"
+        },
+        "enable_prompt_expansion": {
+          "type": "boolean",
+          "description": "Enable prompt expansion"
+        },
+        "expand_prompt": {
+          "type": "boolean",
+          "description": "Enable prompt expansion"
+        }
+      }
+    },
+    "deepinfra": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "max_tokens",
+        "max_completion_tokens": "max_completion_tokens",
+        "top_p": "top_p",
+        "top_k": "top_k",
+        "frequency_penalty": "frequency_penalty",
+        "presence_penalty": "presence_penalty",
+        "stop": "stop",
+        "n": "n",
+        "seed": "seed",
+        "stream": "stream",
+        "effort": "reasoning_effort",
+        "min_p": "min_p",
+        "repetition_penalty": "repetition_penalty",
+        "response_format": "response_format",
+        "tools": "tools",
+        "tool_choice": "tool_choice",
+        "logit_bias": "logit_bias",
+        "logprobs": "logprobs",
+        "top_logprobs": "top_logprobs",
+        "parallel_tool_calls": "parallel_tool_calls",
+        "structured_outputs": "structured_outputs",
+        "verbosity": "verbosity",
+        "user": "user",
+        "include_reasoning": "include_reasoning"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "max_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "max_completion_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum completion tokens (reasoning models)"
+        },
+        "top_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "top_k": {
+          "type": "number",
+          "min": 0,
+          "default": 40,
+          "description": "Top-K sampling"
+        },
+        "frequency_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presence_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stop": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "n": {
+          "type": "number",
+          "min": 1,
+          "default": 1,
+          "description": "Completions count"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium",
+          "description": "Reasoning effort"
+        },
+        "min_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "description": "Minimum token probability sampling"
+        },
+        "repetition_penalty": {
+          "type": "number",
+          "min": 0,
+          "description": "Token repetition penalty"
+        },
+        "response_format": {
+          "type": "json",
+          "description": "Structured response format"
+        },
+        "tools": {
+          "type": "json",
+          "description": "Tool definitions"
+        },
+        "tool_choice": {
+          "type": "json",
+          "description": "Tool selection mode or object"
+        },
+        "logit_bias": {
+          "type": "json",
+          "description": "Token logit bias map"
+        },
+        "logprobs": {
+          "type": "boolean",
+          "description": "Return token log probabilities"
+        },
+        "top_logprobs": {
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "description": "Number of most likely tokens to return"
+        },
+        "parallel_tool_calls": {
+          "type": "boolean",
+          "description": "Allow parallel tool calls"
+        },
+        "structured_outputs": {
+          "type": "boolean",
+          "description": "Require structured output support"
+        },
+        "verbosity": {
+          "type": "string",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Response verbosity"
+        },
+        "user": {
+          "type": "string",
+          "description": "End-user identifier"
+        },
+        "include_reasoning": {
+          "type": "boolean",
+          "description": "Include reasoning in the response"
+        }
+      }
+    },
+    "black-forest-labs": {
+      "params": {},
+      "specs": {}
+    },
+    "together": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "max_tokens",
+        "max_completion_tokens": "max_completion_tokens",
+        "top_p": "top_p",
+        "top_k": "top_k",
+        "frequency_penalty": "frequency_penalty",
+        "presence_penalty": "presence_penalty",
+        "stop": "stop",
+        "n": "n",
+        "seed": "seed",
+        "stream": "stream",
+        "effort": "reasoning_effort",
+        "min_p": "min_p",
+        "repetition_penalty": "repetition_penalty",
+        "response_format": "response_format",
+        "tools": "tools",
+        "tool_choice": "tool_choice",
+        "logit_bias": "logit_bias",
+        "logprobs": "logprobs",
+        "top_logprobs": "top_logprobs",
+        "parallel_tool_calls": "parallel_tool_calls",
+        "structured_outputs": "structured_outputs",
+        "verbosity": "verbosity",
+        "user": "user",
+        "include_reasoning": "include_reasoning"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "max_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "max_completion_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum completion tokens (reasoning models)"
+        },
+        "top_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "top_k": {
+          "type": "number",
+          "min": 0,
+          "default": 40,
+          "description": "Top-K sampling"
+        },
+        "frequency_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presence_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stop": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "n": {
+          "type": "number",
+          "min": 1,
+          "default": 1,
+          "description": "Completions count"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium",
+          "description": "Reasoning effort"
+        },
+        "min_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "description": "Minimum token probability sampling"
+        },
+        "repetition_penalty": {
+          "type": "number",
+          "min": 0,
+          "description": "Token repetition penalty"
+        },
+        "response_format": {
+          "type": "json",
+          "description": "Structured response format"
+        },
+        "tools": {
+          "type": "json",
+          "description": "Tool definitions"
+        },
+        "tool_choice": {
+          "type": "json",
+          "description": "Tool selection mode or object"
+        },
+        "logit_bias": {
+          "type": "json",
+          "description": "Token logit bias map"
+        },
+        "logprobs": {
+          "type": "boolean",
+          "description": "Return token log probabilities"
+        },
+        "top_logprobs": {
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "description": "Number of most likely tokens to return"
+        },
+        "parallel_tool_calls": {
+          "type": "boolean",
+          "description": "Allow parallel tool calls"
+        },
+        "structured_outputs": {
+          "type": "boolean",
+          "description": "Require structured output support"
+        },
+        "verbosity": {
+          "type": "string",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Response verbosity"
+        },
+        "user": {
+          "type": "string",
+          "description": "End-user identifier"
+        },
+        "include_reasoning": {
+          "type": "boolean",
+          "description": "Include reasoning in the response"
+        }
+      }
+    },
+    "fireworks": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "max_tokens",
+        "max_completion_tokens": "max_completion_tokens",
+        "top_p": "top_p",
+        "top_k": "top_k",
+        "frequency_penalty": "frequency_penalty",
+        "presence_penalty": "presence_penalty",
+        "stop": "stop",
+        "n": "n",
+        "seed": "seed",
+        "stream": "stream",
+        "effort": "reasoning_effort",
+        "min_p": "min_p",
+        "repetition_penalty": "repetition_penalty",
+        "response_format": "response_format",
+        "tools": "tools",
+        "tool_choice": "tool_choice",
+        "logit_bias": "logit_bias",
+        "logprobs": "logprobs",
+        "top_logprobs": "top_logprobs",
+        "parallel_tool_calls": "parallel_tool_calls",
+        "structured_outputs": "structured_outputs",
+        "verbosity": "verbosity",
+        "user": "user",
+        "include_reasoning": "include_reasoning"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "max_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "max_completion_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum completion tokens (reasoning models)"
+        },
+        "top_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "top_k": {
+          "type": "number",
+          "min": 0,
+          "default": 40,
+          "description": "Top-K sampling"
+        },
+        "frequency_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presence_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stop": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "n": {
+          "type": "number",
+          "min": 1,
+          "default": 1,
+          "description": "Completions count"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium",
+          "description": "Reasoning effort"
+        },
+        "min_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "description": "Minimum token probability sampling"
+        },
+        "repetition_penalty": {
+          "type": "number",
+          "min": 0,
+          "description": "Token repetition penalty"
+        },
+        "response_format": {
+          "type": "json",
+          "description": "Structured response format"
+        },
+        "tools": {
+          "type": "json",
+          "description": "Tool definitions"
+        },
+        "tool_choice": {
+          "type": "json",
+          "description": "Tool selection mode or object"
+        },
+        "logit_bias": {
+          "type": "json",
+          "description": "Token logit bias map"
+        },
+        "logprobs": {
+          "type": "boolean",
+          "description": "Return token log probabilities"
+        },
+        "top_logprobs": {
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "description": "Number of most likely tokens to return"
+        },
+        "parallel_tool_calls": {
+          "type": "boolean",
+          "description": "Allow parallel tool calls"
+        },
+        "structured_outputs": {
+          "type": "boolean",
+          "description": "Require structured output support"
+        },
+        "verbosity": {
+          "type": "string",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Response verbosity"
+        },
+        "user": {
+          "type": "string",
+          "description": "End-user identifier"
+        },
+        "include_reasoning": {
+          "type": "boolean",
+          "description": "Include reasoning in the response"
+        }
+      }
+    },
+    "deepseek": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "max_tokens",
+        "max_completion_tokens": "max_completion_tokens",
+        "top_p": "top_p",
+        "top_k": "top_k",
+        "frequency_penalty": "frequency_penalty",
+        "presence_penalty": "presence_penalty",
+        "stop": "stop",
+        "n": "n",
+        "seed": "seed",
+        "stream": "stream",
+        "effort": "reasoning_effort",
+        "min_p": "min_p",
+        "repetition_penalty": "repetition_penalty",
+        "response_format": "response_format",
+        "tools": "tools",
+        "tool_choice": "tool_choice",
+        "logit_bias": "logit_bias",
+        "logprobs": "logprobs",
+        "top_logprobs": "top_logprobs",
+        "parallel_tool_calls": "parallel_tool_calls",
+        "structured_outputs": "structured_outputs",
+        "verbosity": "verbosity",
+        "user": "user",
+        "include_reasoning": "include_reasoning",
+        "thinking": "thinking"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "max_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "max_completion_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum completion tokens (reasoning models)"
+        },
+        "top_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "top_k": {
+          "type": "number",
+          "min": 0,
+          "default": 40,
+          "description": "Top-K sampling"
+        },
+        "frequency_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presence_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stop": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "n": {
+          "type": "number",
+          "min": 1,
+          "default": 1,
+          "description": "Completions count"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium",
+          "description": "Reasoning effort"
+        },
+        "min_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "description": "Minimum token probability sampling"
+        },
+        "repetition_penalty": {
+          "type": "number",
+          "min": 0,
+          "description": "Token repetition penalty"
+        },
+        "response_format": {
+          "type": "json",
+          "description": "Structured response format"
+        },
+        "tools": {
+          "type": "json",
+          "description": "Tool definitions"
+        },
+        "tool_choice": {
+          "type": "json",
+          "description": "Tool selection mode or object"
+        },
+        "logit_bias": {
+          "type": "json",
+          "description": "Token logit bias map"
+        },
+        "logprobs": {
+          "type": "boolean",
+          "description": "Return token log probabilities"
+        },
+        "top_logprobs": {
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "description": "Number of most likely tokens to return"
+        },
+        "parallel_tool_calls": {
+          "type": "boolean",
+          "description": "Allow parallel tool calls"
+        },
+        "structured_outputs": {
+          "type": "boolean",
+          "description": "Require structured output support"
+        },
+        "verbosity": {
+          "type": "string",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Response verbosity"
+        },
+        "user": {
+          "type": "string",
+          "description": "End-user identifier"
+        },
+        "include_reasoning": {
+          "type": "boolean",
+          "description": "Include reasoning in the response"
+        },
+        "thinking": {
+          "type": "json",
+          "description": "Thinking mode configuration"
+        }
+      }
+    },
+    "zai": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "max_tokens",
+        "max_completion_tokens": "max_completion_tokens",
+        "top_p": "top_p",
+        "top_k": "top_k",
+        "frequency_penalty": "frequency_penalty",
+        "presence_penalty": "presence_penalty",
+        "stop": "stop",
+        "n": "n",
+        "seed": "seed",
+        "stream": "stream",
+        "effort": "reasoning_effort",
+        "min_p": "min_p",
+        "repetition_penalty": "repetition_penalty",
+        "response_format": "response_format",
+        "tools": "tools",
+        "tool_choice": "tool_choice",
+        "logit_bias": "logit_bias",
+        "logprobs": "logprobs",
+        "top_logprobs": "top_logprobs",
+        "parallel_tool_calls": "parallel_tool_calls",
+        "structured_outputs": "structured_outputs",
+        "verbosity": "verbosity",
+        "user": "user",
+        "include_reasoning": "include_reasoning",
+        "thinking": "thinking"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "max_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "max_completion_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum completion tokens (reasoning models)"
+        },
+        "top_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "top_k": {
+          "type": "number",
+          "min": 0,
+          "default": 40,
+          "description": "Top-K sampling"
+        },
+        "frequency_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presence_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stop": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "n": {
+          "type": "number",
+          "min": 1,
+          "default": 1,
+          "description": "Completions count"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium",
+          "description": "Reasoning effort"
+        },
+        "min_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "description": "Minimum token probability sampling"
+        },
+        "repetition_penalty": {
+          "type": "number",
+          "min": 0,
+          "description": "Token repetition penalty"
+        },
+        "response_format": {
+          "type": "json",
+          "description": "Structured response format"
+        },
+        "tools": {
+          "type": "json",
+          "description": "Tool definitions"
+        },
+        "tool_choice": {
+          "type": "json",
+          "description": "Tool selection mode or object"
+        },
+        "logit_bias": {
+          "type": "json",
+          "description": "Token logit bias map"
+        },
+        "logprobs": {
+          "type": "boolean",
+          "description": "Return token log probabilities"
+        },
+        "top_logprobs": {
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "description": "Number of most likely tokens to return"
+        },
+        "parallel_tool_calls": {
+          "type": "boolean",
+          "description": "Allow parallel tool calls"
+        },
+        "structured_outputs": {
+          "type": "boolean",
+          "description": "Require structured output support"
+        },
+        "verbosity": {
+          "type": "string",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Response verbosity"
+        },
+        "user": {
+          "type": "string",
+          "description": "End-user identifier"
+        },
+        "include_reasoning": {
+          "type": "boolean",
+          "description": "Include reasoning in the response"
+        },
+        "thinking": {
+          "type": "json",
+          "description": "Thinking mode configuration"
+        }
+      }
+    },
+    "moonshotai": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "max_tokens",
+        "max_completion_tokens": "max_completion_tokens",
+        "top_p": "top_p",
+        "top_k": "top_k",
+        "frequency_penalty": "frequency_penalty",
+        "presence_penalty": "presence_penalty",
+        "stop": "stop",
+        "n": "n",
+        "seed": "seed",
+        "stream": "stream",
+        "effort": "reasoning_effort",
+        "min_p": "min_p",
+        "repetition_penalty": "repetition_penalty",
+        "response_format": "response_format",
+        "tools": "tools",
+        "tool_choice": "tool_choice",
+        "logit_bias": "logit_bias",
+        "logprobs": "logprobs",
+        "top_logprobs": "top_logprobs",
+        "parallel_tool_calls": "parallel_tool_calls",
+        "structured_outputs": "structured_outputs",
+        "verbosity": "verbosity",
+        "user": "user",
+        "include_reasoning": "include_reasoning",
+        "thinking": "thinking"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "max_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "max_completion_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum completion tokens (reasoning models)"
+        },
+        "top_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "top_k": {
+          "type": "number",
+          "min": 0,
+          "default": 40,
+          "description": "Top-K sampling"
+        },
+        "frequency_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presence_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stop": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "n": {
+          "type": "number",
+          "min": 1,
+          "default": 1,
+          "description": "Completions count"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium",
+          "description": "Reasoning effort"
+        },
+        "min_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "description": "Minimum token probability sampling"
+        },
+        "repetition_penalty": {
+          "type": "number",
+          "min": 0,
+          "description": "Token repetition penalty"
+        },
+        "response_format": {
+          "type": "json",
+          "description": "Structured response format"
+        },
+        "tools": {
+          "type": "json",
+          "description": "Tool definitions"
+        },
+        "tool_choice": {
+          "type": "json",
+          "description": "Tool selection mode or object"
+        },
+        "logit_bias": {
+          "type": "json",
+          "description": "Token logit bias map"
+        },
+        "logprobs": {
+          "type": "boolean",
+          "description": "Return token log probabilities"
+        },
+        "top_logprobs": {
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "description": "Number of most likely tokens to return"
+        },
+        "parallel_tool_calls": {
+          "type": "boolean",
+          "description": "Allow parallel tool calls"
+        },
+        "structured_outputs": {
+          "type": "boolean",
+          "description": "Require structured output support"
+        },
+        "verbosity": {
+          "type": "string",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Response verbosity"
+        },
+        "user": {
+          "type": "string",
+          "description": "End-user identifier"
+        },
+        "include_reasoning": {
+          "type": "boolean",
+          "description": "Include reasoning in the response"
+        },
+        "thinking": {
+          "type": "json",
+          "description": "Thinking mode configuration"
+        }
+      }
+    },
+    "perplexity": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "max_tokens",
+        "max_completion_tokens": "max_completion_tokens",
+        "top_p": "top_p",
+        "top_k": "top_k",
+        "frequency_penalty": "frequency_penalty",
+        "presence_penalty": "presence_penalty",
+        "stop": "stop",
+        "n": "n",
+        "seed": "seed",
+        "stream": "stream",
+        "effort": "reasoning_effort",
+        "min_p": "min_p",
+        "repetition_penalty": "repetition_penalty",
+        "response_format": "response_format",
+        "tools": "tools",
+        "tool_choice": "tool_choice",
+        "logit_bias": "logit_bias",
+        "logprobs": "logprobs",
+        "top_logprobs": "top_logprobs",
+        "parallel_tool_calls": "parallel_tool_calls",
+        "structured_outputs": "structured_outputs",
+        "verbosity": "verbosity",
+        "user": "user",
+        "include_reasoning": "include_reasoning"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "max_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "max_completion_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum completion tokens (reasoning models)"
+        },
+        "top_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "top_k": {
+          "type": "number",
+          "min": 0,
+          "default": 40,
+          "description": "Top-K sampling"
+        },
+        "frequency_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presence_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stop": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "n": {
+          "type": "number",
+          "min": 1,
+          "default": 1,
+          "description": "Completions count"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium",
+          "description": "Reasoning effort"
+        },
+        "min_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "description": "Minimum token probability sampling"
+        },
+        "repetition_penalty": {
+          "type": "number",
+          "min": 0,
+          "description": "Token repetition penalty"
+        },
+        "response_format": {
+          "type": "json",
+          "description": "Structured response format"
+        },
+        "tools": {
+          "type": "json",
+          "description": "Tool definitions"
+        },
+        "tool_choice": {
+          "type": "json",
+          "description": "Tool selection mode or object"
+        },
+        "logit_bias": {
+          "type": "json",
+          "description": "Token logit bias map"
+        },
+        "logprobs": {
+          "type": "boolean",
+          "description": "Return token log probabilities"
+        },
+        "top_logprobs": {
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "description": "Number of most likely tokens to return"
+        },
+        "parallel_tool_calls": {
+          "type": "boolean",
+          "description": "Allow parallel tool calls"
+        },
+        "structured_outputs": {
+          "type": "boolean",
+          "description": "Require structured output support"
+        },
+        "verbosity": {
+          "type": "string",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Response verbosity"
+        },
+        "user": {
+          "type": "string",
+          "description": "End-user identifier"
+        },
+        "include_reasoning": {
+          "type": "boolean",
+          "description": "Include reasoning in the response"
+        }
+      }
+    },
+    "alibaba": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "max_tokens",
+        "max_completion_tokens": "max_completion_tokens",
+        "top_p": "top_p",
+        "top_k": "top_k",
+        "frequency_penalty": "frequency_penalty",
+        "presence_penalty": "presence_penalty",
+        "stop": "stop",
+        "n": "n",
+        "seed": "seed",
+        "stream": "stream",
+        "effort": "reasoning_effort",
+        "min_p": "min_p",
+        "repetition_penalty": "repetition_penalty",
+        "response_format": "response_format",
+        "tools": "tools",
+        "tool_choice": "tool_choice",
+        "logit_bias": "logit_bias",
+        "logprobs": "logprobs",
+        "top_logprobs": "top_logprobs",
+        "parallel_tool_calls": "parallel_tool_calls",
+        "structured_outputs": "structured_outputs",
+        "verbosity": "verbosity",
+        "user": "user",
+        "include_reasoning": "include_reasoning",
+        "thinking_budget": "thinking_budget"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "max_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "max_completion_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum completion tokens (reasoning models)"
+        },
+        "top_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "top_k": {
+          "type": "number",
+          "min": 0,
+          "default": 40,
+          "description": "Top-K sampling"
+        },
+        "frequency_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presence_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stop": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "n": {
+          "type": "number",
+          "min": 1,
+          "default": 1,
+          "description": "Completions count"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium",
+          "description": "Reasoning effort"
+        },
+        "min_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "description": "Minimum token probability sampling"
+        },
+        "repetition_penalty": {
+          "type": "number",
+          "min": 0,
+          "description": "Token repetition penalty"
+        },
+        "response_format": {
+          "type": "json",
+          "description": "Structured response format"
+        },
+        "tools": {
+          "type": "json",
+          "description": "Tool definitions"
+        },
+        "tool_choice": {
+          "type": "json",
+          "description": "Tool selection mode or object"
+        },
+        "logit_bias": {
+          "type": "json",
+          "description": "Token logit bias map"
+        },
+        "logprobs": {
+          "type": "boolean",
+          "description": "Return token log probabilities"
+        },
+        "top_logprobs": {
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "description": "Number of most likely tokens to return"
+        },
+        "parallel_tool_calls": {
+          "type": "boolean",
+          "description": "Allow parallel tool calls"
+        },
+        "structured_outputs": {
+          "type": "boolean",
+          "description": "Require structured output support"
+        },
+        "verbosity": {
+          "type": "string",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Response verbosity"
+        },
+        "user": {
+          "type": "string",
+          "description": "End-user identifier"
+        },
+        "include_reasoning": {
+          "type": "boolean",
+          "description": "Include reasoning in the response"
+        },
+        "thinking_budget": {
+          "type": "number",
+          "min": 1,
+          "description": "Maximum thinking tokens"
+        }
+      }
+    },
+    "cerebras": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "max_tokens",
+        "max_completion_tokens": "max_completion_tokens",
+        "top_p": "top_p",
+        "top_k": "top_k",
+        "frequency_penalty": "frequency_penalty",
+        "presence_penalty": "presence_penalty",
+        "stop": "stop",
+        "n": "n",
+        "seed": "seed",
+        "stream": "stream",
+        "effort": "reasoning_effort",
+        "min_p": "min_p",
+        "repetition_penalty": "repetition_penalty",
+        "response_format": "response_format",
+        "tools": "tools",
+        "tool_choice": "tool_choice",
+        "logit_bias": "logit_bias",
+        "logprobs": "logprobs",
+        "top_logprobs": "top_logprobs",
+        "parallel_tool_calls": "parallel_tool_calls",
+        "structured_outputs": "structured_outputs",
+        "verbosity": "verbosity",
+        "user": "user",
+        "include_reasoning": "include_reasoning"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "max_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "max_completion_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum completion tokens (reasoning models)"
+        },
+        "top_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "top_k": {
+          "type": "number",
+          "min": 0,
+          "default": 40,
+          "description": "Top-K sampling"
+        },
+        "frequency_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presence_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stop": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "n": {
+          "type": "number",
+          "min": 1,
+          "default": 1,
+          "description": "Completions count"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium",
+          "description": "Reasoning effort"
+        },
+        "min_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "description": "Minimum token probability sampling"
+        },
+        "repetition_penalty": {
+          "type": "number",
+          "min": 0,
+          "description": "Token repetition penalty"
+        },
+        "response_format": {
+          "type": "json",
+          "description": "Structured response format"
+        },
+        "tools": {
+          "type": "json",
+          "description": "Tool definitions"
+        },
+        "tool_choice": {
+          "type": "json",
+          "description": "Tool selection mode or object"
+        },
+        "logit_bias": {
+          "type": "json",
+          "description": "Token logit bias map"
+        },
+        "logprobs": {
+          "type": "boolean",
+          "description": "Return token log probabilities"
+        },
+        "top_logprobs": {
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "description": "Number of most likely tokens to return"
+        },
+        "parallel_tool_calls": {
+          "type": "boolean",
+          "description": "Allow parallel tool calls"
+        },
+        "structured_outputs": {
+          "type": "boolean",
+          "description": "Require structured output support"
+        },
+        "verbosity": {
+          "type": "string",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Response verbosity"
+        },
+        "user": {
+          "type": "string",
+          "description": "End-user identifier"
+        },
+        "include_reasoning": {
+          "type": "boolean",
+          "description": "Include reasoning in the response"
+        }
+      }
+    },
+    "replicate": {
+      "params": {
+        "prompt": "prompt",
+        "negative_prompt": "negative_prompt",
+        "seed": "seed",
+        "image_size": "image_size",
+        "aspect_ratio": "aspect_ratio",
+        "output_format": "output_format",
+        "width": "width",
+        "height": "height",
+        "input": "input",
+        "version": "version",
+        "num_outputs": "num_outputs",
+        "num_inference_steps": "num_inference_steps",
+        "guidance_scale": "guidance_scale",
+        "stream": "stream",
+        "webhook": "webhook",
+        "webhook_events_filter": "webhook_events_filter"
+      },
+      "specs": {
+        "prompt": {
+          "type": "string",
+          "description": "Prompt"
+        },
+        "negative_prompt": {
+          "type": "string",
+          "description": "Negative prompt"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "image_size": {
+          "type": "string",
+          "description": "Output image size"
+        },
+        "aspect_ratio": {
+          "type": "string",
+          "description": "Output aspect ratio"
+        },
+        "output_format": {
+          "type": "string",
+          "description": "Output format"
+        },
+        "width": {
+          "type": "number",
+          "min": 1,
+          "description": "Image width"
+        },
+        "height": {
+          "type": "number",
+          "min": 1,
+          "description": "Image height"
+        },
+        "input": {
+          "type": "json",
+          "description": "Model-specific input object"
+        },
+        "version": {
+          "type": "string",
+          "description": "Model version"
+        },
+        "num_outputs": {
+          "type": "number",
+          "min": 1,
+          "description": "Number of outputs to generate"
+        },
+        "num_inference_steps": {
+          "type": "number",
+          "min": 1,
+          "description": "Number of inference steps"
+        },
+        "guidance_scale": {
+          "type": "number",
+          "min": 0,
+          "description": "Guidance scale"
+        },
+        "stream": {
+          "type": "boolean",
+          "description": "Request streaming output"
+        },
+        "webhook": {
+          "type": "string",
+          "description": "Webhook URL"
+        },
+        "webhook_events_filter": {
+          "type": "string",
+          "description": "Webhook events filter"
+        }
+      }
+    },
+    "prodia": {
+      "params": {
+        "prompt": "prompt",
+        "negative_prompt": "negative_prompt",
+        "seed": "seed",
+        "image_size": "image_size",
+        "aspect_ratio": "aspect_ratio",
+        "output_format": "output_format",
+        "width": "width",
+        "height": "height",
+        "model": "model",
+        "style_preset": "style_preset",
+        "steps": "steps",
+        "cfg_scale": "cfg_scale",
+        "upscale": "upscale",
+        "sampler": "sampler",
+        "type": "type",
+        "config": "config",
+        "price": "price"
+      },
+      "specs": {
+        "prompt": {
+          "type": "string",
+          "description": "Prompt"
+        },
+        "negative_prompt": {
+          "type": "string",
+          "description": "Negative prompt"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "image_size": {
+          "type": "string",
+          "description": "Output image size"
+        },
+        "aspect_ratio": {
+          "type": "string",
+          "description": "Output aspect ratio"
+        },
+        "output_format": {
+          "type": "string",
+          "description": "Output format"
+        },
+        "width": {
+          "type": "number",
+          "min": 1,
+          "max": 1024,
+          "description": "Image width"
+        },
+        "height": {
+          "type": "number",
+          "min": 1,
+          "max": 1024,
+          "description": "Image height"
+        },
+        "model": {
+          "type": "string",
+          "description": "Model name"
+        },
+        "style_preset": {
+          "type": "string",
+          "description": "Style preset"
+        },
+        "steps": {
+          "type": "number",
+          "min": 1,
+          "description": "Generation steps"
+        },
+        "cfg_scale": {
+          "type": "number",
+          "min": 0,
+          "description": "CFG scale"
+        },
+        "upscale": {
+          "type": "boolean",
+          "description": "Enable 2x upscale"
+        },
+        "sampler": {
+          "type": "string",
+          "description": "Sampler"
+        },
+        "type": {
+          "type": "string",
+          "description": "Prodia v2 job type"
+        },
+        "config": {
+          "type": "string",
+          "description": "Prodia v2 job config"
+        },
+        "price": {
+          "type": "boolean",
+          "description": "Include Prodia v2 job price"
+        }
+      }
+    },
+    "luma": {
+      "params": {
+        "prompt": "prompt",
+        "model": "model",
+        "aspect_ratio": "aspect_ratio",
+        "keyframes": "keyframes",
+        "loop": "loop",
+        "duration": "duration",
+        "type": "type",
+        "image_ref": "image_ref",
+        "video": "video",
+        "source": "source"
+      },
+      "specs": {
+        "prompt": {
+          "type": "string",
+          "description": "Prompt"
+        },
+        "model": {
+          "type": "string",
+          "description": "Model name"
+        },
+        "aspect_ratio": {
+          "type": "string",
+          "description": "Output aspect ratio"
+        },
+        "keyframes": {
+          "type": "string",
+          "description": "Generation keyframes"
+        },
+        "loop": {
+          "type": "boolean",
+          "description": "Generate a looping video"
+        },
+        "duration": {
+          "type": "string",
+          "description": "Generation duration"
+        },
+        "type": {
+          "type": "string",
+          "description": "Generation type"
+        },
+        "image_ref": {
+          "type": "string",
+          "description": "Image reference"
+        },
+        "video": {
+          "type": "string",
+          "description": "Video options"
+        },
+        "source": {
+          "type": "string",
+          "description": "Source generation or media"
+        }
+      }
+    },
+    "bytedance": {
+      "params": {},
+      "specs": {}
+    },
+    "kling": {
+      "params": {},
+      "specs": {}
+    },
+    "elevenlabs": {
+      "params": {},
+      "specs": {}
+    },
+    "assemblyai": {
+      "params": {},
+      "specs": {}
+    },
+    "deepgram": {
+      "params": {},
+      "specs": {}
+    },
+    "gladia": {
+      "params": {},
+      "specs": {}
+    },
+    "lmnt": {
+      "params": {},
+      "specs": {}
+    },
+    "hume": {
+      "params": {},
+      "specs": {}
+    },
+    "revai": {
+      "params": {},
+      "specs": {}
+    },
+    "baseten": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "max_tokens",
+        "max_completion_tokens": "max_completion_tokens",
+        "top_p": "top_p",
+        "top_k": "top_k",
+        "frequency_penalty": "frequency_penalty",
+        "presence_penalty": "presence_penalty",
+        "stop": "stop",
+        "n": "n",
+        "seed": "seed",
+        "stream": "stream",
+        "effort": "reasoning_effort",
+        "min_p": "min_p",
+        "repetition_penalty": "repetition_penalty",
+        "response_format": "response_format",
+        "tools": "tools",
+        "tool_choice": "tool_choice",
+        "logit_bias": "logit_bias",
+        "logprobs": "logprobs",
+        "top_logprobs": "top_logprobs",
+        "parallel_tool_calls": "parallel_tool_calls",
+        "structured_outputs": "structured_outputs",
+        "verbosity": "verbosity",
+        "user": "user",
+        "include_reasoning": "include_reasoning"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "max_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "max_completion_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum completion tokens (reasoning models)"
+        },
+        "top_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "top_k": {
+          "type": "number",
+          "min": 0,
+          "default": 40,
+          "description": "Top-K sampling"
+        },
+        "frequency_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presence_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stop": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "n": {
+          "type": "number",
+          "min": 1,
+          "default": 1,
+          "description": "Completions count"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium",
+          "description": "Reasoning effort"
+        },
+        "min_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "description": "Minimum token probability sampling"
+        },
+        "repetition_penalty": {
+          "type": "number",
+          "min": 0,
+          "description": "Token repetition penalty"
+        },
+        "response_format": {
+          "type": "json",
+          "description": "Structured response format"
+        },
+        "tools": {
+          "type": "json",
+          "description": "Tool definitions"
+        },
+        "tool_choice": {
+          "type": "json",
+          "description": "Tool selection mode or object"
+        },
+        "logit_bias": {
+          "type": "json",
+          "description": "Token logit bias map"
+        },
+        "logprobs": {
+          "type": "boolean",
+          "description": "Return token log probabilities"
+        },
+        "top_logprobs": {
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "description": "Number of most likely tokens to return"
+        },
+        "parallel_tool_calls": {
+          "type": "boolean",
+          "description": "Allow parallel tool calls"
+        },
+        "structured_outputs": {
+          "type": "boolean",
+          "description": "Require structured output support"
+        },
+        "verbosity": {
+          "type": "string",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Response verbosity"
+        },
+        "user": {
+          "type": "string",
+          "description": "End-user identifier"
+        },
+        "include_reasoning": {
+          "type": "boolean",
+          "description": "Include reasoning in the response"
+        }
+      }
+    },
+    "huggingface": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "max_tokens",
+        "max_completion_tokens": "max_completion_tokens",
+        "top_p": "top_p",
+        "top_k": "top_k",
+        "frequency_penalty": "frequency_penalty",
+        "presence_penalty": "presence_penalty",
+        "stop": "stop",
+        "n": "n",
+        "seed": "seed",
+        "stream": "stream",
+        "effort": "reasoning_effort",
+        "min_p": "min_p",
+        "repetition_penalty": "repetition_penalty",
+        "response_format": "response_format",
+        "tools": "tools",
+        "tool_choice": "tool_choice",
+        "logit_bias": "logit_bias",
+        "logprobs": "logprobs",
+        "top_logprobs": "top_logprobs",
+        "parallel_tool_calls": "parallel_tool_calls",
+        "structured_outputs": "structured_outputs",
+        "verbosity": "verbosity",
+        "user": "user",
+        "include_reasoning": "include_reasoning"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "max_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "max_completion_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum completion tokens (reasoning models)"
+        },
+        "top_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "top_k": {
+          "type": "number",
+          "min": 0,
+          "default": 40,
+          "description": "Top-K sampling"
+        },
+        "frequency_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presence_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stop": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "n": {
+          "type": "number",
+          "min": 1,
+          "default": 1,
+          "description": "Completions count"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium",
+          "description": "Reasoning effort"
+        },
+        "min_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "description": "Minimum token probability sampling"
+        },
+        "repetition_penalty": {
+          "type": "number",
+          "min": 0,
+          "description": "Token repetition penalty"
+        },
+        "response_format": {
+          "type": "json",
+          "description": "Structured response format"
+        },
+        "tools": {
+          "type": "json",
+          "description": "Tool definitions"
+        },
+        "tool_choice": {
+          "type": "json",
+          "description": "Tool selection mode or object"
+        },
+        "logit_bias": {
+          "type": "json",
+          "description": "Token logit bias map"
+        },
+        "logprobs": {
+          "type": "boolean",
+          "description": "Return token log probabilities"
+        },
+        "top_logprobs": {
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "description": "Number of most likely tokens to return"
+        },
+        "parallel_tool_calls": {
+          "type": "boolean",
+          "description": "Allow parallel tool calls"
+        },
+        "structured_outputs": {
+          "type": "boolean",
+          "description": "Require structured output support"
+        },
+        "verbosity": {
+          "type": "string",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Response verbosity"
+        },
+        "user": {
+          "type": "string",
+          "description": "End-user identifier"
+        },
+        "include_reasoning": {
+          "type": "boolean",
+          "description": "Include reasoning in the response"
+        }
+      }
+    }
+  },
+  "reasoningModelUnsupported": [
+    "temperature",
+    "top_p",
+    "top_k",
+    "frequency_penalty",
+    "presence_penalty",
+    "n"
+  ]
+}

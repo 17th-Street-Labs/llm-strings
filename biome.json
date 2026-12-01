@@ -11,7 +11,8 @@
       "!coverage",
       "!.git",
       "!.claude",
-      "!pnpm-lock.yaml"
+      "!pnpm-lock.yaml",
+      "!packages/spec/fixtures.json"
     ]
   },
   "formatter": {

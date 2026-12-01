@@ -619,14 +619,14 @@
       ];
 
       const MODELS = {
-        openai:     ["gpt-6-astra","gpt-6.1-sol","gpt-6-luna","gpt-6-sol"],
-        anthropic:  ["claude-fable-5-1","claude-opus-5-5","claude-sonnet-5-5","claude-haiku-5-5"],
-        google:     ["gemini-4-argon","gemini-3.8-flash","gemini-3.6-flash","gemini-3.5-flash-lite"],
+        openai:     ["gpt-6.2-astra","gpt-6.2-sol","gpt-6-luna","gpt-6-sol"],
+        anthropic:  ["claude-fable-5-2","claude-opus-5-5","claude-sonnet-5-5","claude-haiku-5-5"],
+        google:     ["gemini-4-neon","gemini-4-hydrogen","gemini-4-carbon","gemini-4-argon","gemini-3.6-flash","gemini-3.5-flash-lite"],
         mistral:    ["mistral-large-4","mistral-medium-latest","mistral-small-latest","codestral-latest","magistral-medium-latest"],
         cohere:     ["command-a-03-2025"],
-        bedrock:    ["anthropic.claude-fable-5-1","anthropic.claude-opus-5-5","anthropic.claude-sonnet-5-5","anthropic.claude-haiku-5-5","amazon.nova-2-lite-v1:0","global.amazon.nova-2-lite-v1:0"],
-        openrouter: ["openai/gpt-6.1-sol","openai/gpt-6-astra","anthropic/claude-fable-5.1","anthropic/claude-sonnet-5.5","anthropic/claude-haiku-5.5","google/gemini-4-argon","google/gemini-3.8-flash","meta/muse-spark-1.3","mistralai/mistral-large-4-0","deepseek/deepseek-v4.1-flash-1017","moonshotai/kimi-k3","qwen/qwen3.8-max-prime","z-ai/glm-5.3"],
-        vercel:     ["openai/gpt-6.1-sol","openai/gpt-6-astra","anthropic/claude-fable-5.1","anthropic/claude-sonnet-5.5","anthropic/claude-haiku-5.5","google/gemini-4-argon","google/gemini-3.8-flash","mistral/mistral-large-4","deepseek/deepseek-v4.1-flash-1017","moonshotai/kimi-k3","alibaba/qwen3.8-max-prime","zai/glm-5.3"],
+        bedrock:    ["global.anthropic.claude-fable-5-2","anthropic.claude-opus-5-5","anthropic.claude-sonnet-5-5","anthropic.claude-haiku-5-5","amazon.nova-2-lite-v1:0","global.amazon.nova-2-lite-v1:0"],
+        openrouter: ["openai/gpt-6.2-sol","openai/gpt-6.2-astra","anthropic/claude-fable-5.2","anthropic/claude-sonnet-5.5","anthropic/claude-haiku-5.5","google/gemini-4-neon","google/gemini-3.8-flash","meta/muse-spark-1.3","mistralai/mistral-large-4-0","deepseek/deepseek-v4.1-flash-1017","moonshotai/kimi-k3.1-pro","qwen/qwen4-max","z-ai/glm-5.3"],
+        vercel:     ["openai/gpt-6.2-sol","openai/gpt-6.2-astra","anthropic/claude-fable-5.2","anthropic/claude-sonnet-5.5","anthropic/claude-haiku-5.5","google/gemini-4-neon","google/gemini-3.8-flash","mistral/mistral-large-4","deepseek/deepseek-v4.1-flash-1017","moonshotai/kimi-k3.1-pro","alibaba/qwen4-max","zai/glm-5.3"],
         meta:       ["muse-spark-1.3","muse-spark-1.2","muse-spark-1.1"],
       };
 
@@ -819,7 +819,7 @@
         if ((provider === "anthropic" || provider === "bedrock") && params.temperature !== undefined && params.top_p !== undefined)
           issues.push({ param:"top_p", severity:"warning", msg:"Cannot combine temperature and top_p" });
         const modelName = (model||"").replace(/^.*\//,"");
-        if (["openai","openrouter","vercel"].includes(provider) && /^(?:gpt-6-astra|gpt-6\.1-sol)(?:[.-]|$)/.test(modelName) && ["none","minimal"].includes(params.effort))
+        if (["openai","openrouter","vercel"].includes(provider) && /^(?:gpt-6.2-astra|gpt-6\.1-sol)(?:[.-]|$)/.test(modelName) && ["none","minimal"].includes(params.effort))
           issues.push({ param:"effort", severity:"error", msg:"Use low, medium, high, xhigh, or max for this model" });
         const noReasoning = /^(?:gpt-6-sol|gpt-6-luna)(?:[.-]|$)/.test(modelName) && params.effort === "none";
         if (model && isReasoningModel(model) && !noReasoning && ["openai","openrouter","vercel"].includes(provider))

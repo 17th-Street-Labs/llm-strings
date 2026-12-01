@@ -408,3 +408,133 @@ describe("October frontier models", () => {
     );
   });
 });
+
+describe("November model API contracts", () => {
+  it.each(["openai", "openrouter/openai", "vercel/openai"])(
+    "normalizes GPT-6.2 and Terra through %s",
+    (host) => {
+      for (const model of ["gpt-6.2-astra", "gpt-6.2-sol"]) {
+        const base = `llm://${host}/${model}`;
+        const url = `${base}?effort=max&max=4096&temp=0.5&logprobs=true`;
+        expect(normalize(parse(url)).config.params).toEqual({
+          reasoning_effort: "max",
+          max_completion_tokens: "4096",
+        });
+        expect(validate(url, { strict: true })).toEqual([]);
+        expect(validate(`${base}?effort=none`)).toMatchObject([
+          { param: "reasoning_effort", severity: "error" },
+        ]);
+      }
+      const terra = `llm://${host}/gpt-6.1-terra`;
+      expect(validate(`${terra}?effort=minimal`)).toMatchObject([
+        { param: "reasoning_effort", severity: "error" },
+      ]);
+      expect(
+        normalize(parse(`${terra}?effort=none&temp=0.5&logprobs=true`)).config
+          .params,
+      ).toMatchObject({ temperature: "0.5", logprobs: "true" });
+    },
+  );
+
+  it.each(["google", "vertex", "openrouter/google", "vercel/google"])(
+    "validates Gemini 4 thinking controls through %s",
+    (host) => {
+      for (const model of ["gemini-4-neon", "gemini-4-hydrogen"]) {
+        const base = `llm://${host}/${model}`;
+        expect(
+          validate(`${base}?effort=xhigh&max=1048576`, { strict: true }),
+        ).toEqual([]);
+        for (const query of [
+          "effort=minimal",
+          "thinking_budget=400",
+          "max=1048577",
+          "n=2",
+          "presence_penalty=0",
+        ]) {
+          expect(validate(`${base}?${query}`)).toMatchObject([
+            { severity: "error" },
+          ]);
+        }
+        if (host === "google" || host === "vertex") {
+          expect(
+            createAiSdkProviderOptions(`${base}?effort=xhigh`).providerOptions,
+          ).toMatchObject({
+            [host]: { thinkingConfig: { thinkingLevel: "xhigh" } },
+          });
+        }
+      }
+      expect(
+        validate(`llm://${host}/gemini-4-carbon?effort=xhigh`),
+      ).toMatchObject([{ severity: "error" }]);
+    },
+  );
+
+  it.each([
+    "anthropic/claude-fable-5-2",
+    "anthropic/claude-mythos-5-2",
+    "openrouter/anthropic/claude-fable-5.2",
+    "vercel/anthropic/claude-fable-5.2",
+  ])("checks adaptive thinking and sampling for %s", (route) => {
+    const base = parse(`llm://${route}`);
+    const url = (params: Record<string, string>) => build({ ...base, params });
+    const valid = url({
+      effort: "xhigh",
+      thinking: '{"type":"adaptive"}',
+      top_p: "0.99",
+    });
+    expect(validate(valid, { strict: true })).toEqual([]);
+    for (const params of [
+      { thinking: '{"type":"disabled"}' },
+      { tool_choice: '{"type":"any"}' },
+      { max: "128001" },
+      { temp: "0.5" },
+      { top_p: "1" },
+      { top_k: "40" },
+    ] as Record<string, string>[]) {
+      expect(validate(url(params))).toMatchObject([{ severity: "error" }]);
+    }
+  });
+
+  it("validates native Qwen4 Max reasoning controls", () => {
+    const url = "llm://alibaba/qwen4-max";
+    expect(validate(`${url}?effort=none`, { strict: true })).toEqual([]);
+    expect(validate(`${url}?thinking_budget=262144`, { strict: true })).toEqual(
+      [],
+    );
+    for (const query of [
+      "thinking_budget=0",
+      "thinking_budget=2.5",
+      "thinking_budget=262145",
+      "thinking_budget=1024&effort=low",
+    ]) {
+      expect(validate(`${url}?${query}`)).toMatchObject([
+        { param: "thinking_budget", severity: "error" },
+      ]);
+    }
+  });
+
+  it.each([
+    "moonshot/kimi-k3.1-pro",
+    "openrouter/moonshotai/kimi-k3.1-pro",
+    "vercel/moonshotai/kimi-k3.1-pro",
+  ])("validates Kimi K3.1 Pro through %s", (route) => {
+    expect(
+      validate(`llm://${route}?effort=max&max=131072`, { strict: true }),
+    ).toEqual([]);
+    expect(validate(`llm://${route}?effort=none`)).toMatchObject([
+      { severity: "error" },
+    ]);
+  });
+
+  it("preserves GLM-5.4 and verified Qwen4 gateway IDs", () => {
+    for (const route of [
+      "zai/glm-5.4",
+      "openrouter/qwen/qwen4-max",
+      "vercel/alibaba/qwen4-max",
+    ]) {
+      const url = `llm://${route}?max=4096`;
+      expect(parse(build(parse(url))).model).toBe(parse(url).model);
+      expect(validate(url, { strict: true })).toEqual([]);
+    }
+  });
+});

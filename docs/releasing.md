@@ -32,3 +32,16 @@ A retry skips npm publication if the exact version already exists, then creates
 or updates the GitHub release asset. Registry errors other than a missing version
 fail the workflow. Existing Git tags are never moved. Prerelease version tags are
 not accepted by this workflow.
+
+## Native packages
+
+Keep the Python, Ruby, and Rust package versions aligned with `package.json`.
+Regenerate the shared fixtures and packaged provider data after a model change
+with `pnpm run build && node scripts/export-spec.mjs`. The Compatibility
+workflow runs the four native conformance suites.
+
+The release attaches the Python wheel and sdist, Ruby gem, Rust crate, and Go
+source archive. The Go module is versioned by a separate tag of the form
+`packages/go/v1.11.0` on the same commit as `v1.11.0`. Python distribution
+metadata uses `llm-strings-config` on account of the existing PyPI name
+`llm-strings`. The Python import is `llm_strings`.

@@ -25,3 +25,23 @@ jobs:
         with:
           node-version: "20"
       - run: node scripts/check-runtime-compat.mjs
+
+  ports:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test Go
+        working-directory: packages/go
+        run: go test ./...
+      - name: Test Python
+        working-directory: packages/python
+        run: |
+          python3 -m venv "$RUNNER_TEMP/port-venv"
+          "$RUNNER_TEMP/port-venv/bin/pip" install pytest
+          "$RUNNER_TEMP/port-venv/bin/python" -m pytest
+      - name: Test Ruby
+        working-directory: packages/ruby
+        run: ruby -Ilib test/test_conformance.rb
+      - name: Test Rust
+        working-directory: packages/rust
+        run: cargo test --locked

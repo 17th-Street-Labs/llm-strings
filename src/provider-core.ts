@@ -1471,7 +1471,20 @@ export const PROVIDER_DEFINITIONS: Record<Provider, ProviderDefinition> = {
   zai: THINKING_COMPATIBLE_DEF,
   moonshotai: THINKING_COMPATIBLE_DEF,
   perplexity: OPENAI_COMPATIBLE_DEF,
-  alibaba: OPENAI_COMPATIBLE_DEF,
+  alibaba: {
+    params: {
+      ...OPENAI_COMPATIBLE_DEF.params,
+      thinking_budget: "thinking_budget",
+    },
+    specs: {
+      ...OPENAI_COMPATIBLE_DEF.specs,
+      thinking_budget: {
+        type: "number",
+        min: 1,
+        description: "Maximum thinking tokens",
+      },
+    },
+  },
   cerebras: OPENAI_COMPATIBLE_DEF,
   replicate: REPLICATE_DEF,
   prodia: PRODIA_DEF,

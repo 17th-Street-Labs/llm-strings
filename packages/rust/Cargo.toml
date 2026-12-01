@@ -1,0 +1,14 @@
+[package]
+name = "llm-strings"
+version = "1.11.0"
+edition = "2021"
+description = "Parse, normalize and validate LLM connection strings (llm://host/model?params)"
+license = "MIT"
+repository = "https://github.com/17th-Street-Labs/llm-strings"
+readme = "README.md"
+keywords = ["llm", "connection-string", "openai", "anthropic", "config"]
+include = ["src/**", "data/data.json", "README.md", "Cargo.toml", "LICENSE"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
