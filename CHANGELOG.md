@@ -6,6 +6,19 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.12.0] — 2026-12-02
+
+### Added
+
+- Cloudflare Workers AI provider support with namespaced model IDs, reasoning aliases, and AI SDK options.
+- Meta Muse Wonder and Ember routes, with model-specific reasoning validation for Muse.
+- Current Bedrock model profiles, including Amazon Ergo 1.0 with explicit prompt cache settings.
+
+### Fixed
+
+- Keep Nova Sonic voice models out of Bedrock text prompt caching.
+- Show model-specific reasoning and cache controls in the Playground.
+
 ## [1.11.0] — 2026-11-30
 
 ### Added

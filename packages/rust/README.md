@@ -3,7 +3,7 @@
 Native Rust port of [`llm-strings`](https://github.com/justsml/llm-strings): parse, build,
 normalize and validate LLM connection strings.
 
-Install the library dependency with `cargo add llm-strings@1.11.0` once it is available on crates.io. The [GitHub release](https://github.com/17th-Street-Labs/llm-strings/releases/tag/v1.11.0) also contains the packaged crate.
+Install the library dependency with `cargo add llm-strings@1.12.0` once it is available on crates.io. The [GitHub release](https://github.com/17th-Street-Labs/llm-strings/releases/tag/v1.12.0) also contains the packaged crate.
 
 ```
 llm://[label[:apiKey]@]host/model[?params]

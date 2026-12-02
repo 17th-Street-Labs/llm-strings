@@ -4,7 +4,7 @@ Native, dependency-free Ruby port of [`llm-strings`](../../README.md): parse,
 normalize and validate LLM connection strings of the form
 `llm://[label[:apiKey]@]host/model[?params]`. Works on Ruby >= 2.6.
 
-Download the gem from the [GitHub release](https://github.com/17th-Street-Labs/llm-strings/releases/tag/v1.11.0) and run `gem install ./llm_strings-1.11.0.gem`.
+Download the gem from the [GitHub release](https://github.com/17th-Street-Labs/llm-strings/releases/tag/v1.12.0) and run `gem install ./llm_strings-1.12.0.gem`.
 
 ```ruby
 require "llm_strings"

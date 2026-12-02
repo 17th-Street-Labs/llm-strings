@@ -4,7 +4,7 @@ Native, stdlib-only Python port of [`llm-strings`](../../README.md): parse,
 normalize and validate LLM connection strings of the form
 `llm://[label[:apiKey]@]host/model[?params]`. Requires Python >= 3.9.
 
-Download the wheel from the [GitHub release](https://github.com/17th-Street-Labs/llm-strings/releases/tag/v1.11.0) and run `pip install ./llm_strings_config-1.11.0-py3-none-any.whl`.
+Download the wheel from the [GitHub release](https://github.com/17th-Street-Labs/llm-strings/releases/tag/v1.12.0) and run `pip install ./llm_strings_config-1.12.0-py3-none-any.whl`.
 
 ```python
 import llm_strings as ls
