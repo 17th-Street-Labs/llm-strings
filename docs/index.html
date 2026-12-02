@@ -807,23 +807,31 @@
         return /^(?:o\d+|gpt-[5-9])(?:[.-]|$)/.test((model||"").replace(/^.*\//,""));
       }
 
+      function isErgoModel(model) {
+        return /^(?:(?:global|us)\.)?amazon\.ergo-1\.0$/.test((model || "").toLowerCase().split("/").pop());
+      }
+
       function modelParamSpecs(provider, model) {
         const specs = PARAM_SPECS[provider] || {};
         if (provider === "bedrock") {
           if (model === "amazon.nova-2-5-sonic") return {};
-          if (/^(?:(?:global|us)\.)?amazon\.ergo-1\.0$/.test(model)) {
+          if (isErgoModel(model)) {
             const ergo = { ...specs };
             delete ergo.cache_ttl;
             delete ergo.top_k;
+            ergo.cache = { ...specs.cache, values: ["true","ephemeral"], def: "true" };
             return ergo;
           }
         }
         if (provider === "cloudflare") {
-          const values = {
+          const modelEfforts = {
             "@cf/deepseek-ai/deepseek-v4.1-flash-1017": ["none","low","high","max","auto","minimal","medium","xhigh"],
             "@cf/thinkingmachines/inkling-2-small": ["none","minimal","low","medium","high","max","auto","xhigh"],
-          }[model];
-          if (values) return { ...specs, effort: { ...specs.effort, values } };
+            "@cf/zai-org/glm-5.3": ["low","high","max","none","minimal","medium","xhigh"],
+          };
+          if (Object.hasOwn(modelEfforts, model)) {
+            return { ...specs, effort: { ...specs.effort, values: modelEfforts[model] } };
+          }
           const general = { ...specs };
           delete general.effort;
           return general;
@@ -838,6 +846,11 @@
         const issues = [];
         const specs = modelParamSpecs(provider, model);
         for (const [name, value] of Object.entries(params)) {
+          if (provider === "bedrock" && isErgoModel(model) &&
+              (name === "cache_ttl" || (name === "cache" && /^\d+[smhd]$/.test(value)))) {
+            issues.push({ param:name, severity:"error", msg:"Use cache=true for Amazon Ergo. Bedrock sets the cache TTL." });
+            continue;
+          }
           const spec = specs[name];
           if (!spec) { issues.push({ param:name, severity:"warning", msg:"Unknown parameter for this provider" }); continue; }
           if (spec.type === "number") {
