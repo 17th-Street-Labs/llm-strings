@@ -607,12 +607,18 @@ describe("December model routes", () => {
     expect(validate(url, { strict: true })).toEqual([]);
   });
 
-  it("checks the documented Inkling 2 Small reasoning values", () => {
+  it("accepts Inkling 2 Small reasoning compatibility aliases", () => {
     const route = "llm://cloudflare/@cf/thinkingmachines/inkling-2-small";
-    expect(validate(`${route}?effort=max`, { strict: true })).toEqual([]);
-    expect(validate(`${route}?effort=xhigh`)).toMatchObject([
-      { param: "reasoning_effort", severity: "error" },
-    ]);
+    for (const effort of ["max", "minimal", "medium", "auto", "xhigh"]) {
+      expect(validate(`${route}?effort=${effort}`, { strict: true })).toEqual(
+        [],
+      );
+    }
+    expect(
+      createAiSdkProviderOptions(`${route}?effort=auto`).providerOptions,
+    ).toEqual({
+      cloudflare: { reasoningEffort: "high" },
+    });
   });
 
   it.each(["global.amazon.ergo-1.0", "us.amazon.ergo-1.0"])(

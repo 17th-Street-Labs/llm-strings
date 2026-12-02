@@ -87,14 +87,8 @@ module LlmStrings
           end
         end
 
-        if provider == "cloudflare" && model == "@cf/deepseek-ai/deepseek-v4.1-flash-1017" &&
-           key == "reasoning_effort" && value == "auto"
-          next
-        end
-
-        if provider == "cloudflare" && model == "@cf/thinkingmachines/inkling-2-small" &&
-           key == "reasoning_effort" && value == "xhigh"
-          add.call(key, value, 'Inkling 2 Small does not support "xhigh" reasoning effort.')
+        if provider == "cloudflare" && key == "reasoning_effort" && value == "auto" &&
+           %w[@cf/deepseek-ai/deepseek-v4.1-flash-1017 @cf/thinkingmachines/inkling-2-small].include?(model)
           next
         end
 

@@ -158,14 +158,8 @@ func Validate(connectionString string, opts ValidateOptions) ([]ValidationIssue,
 			}
 		}
 
-		if provider == "cloudflare" && model == "@cf/deepseek-ai/deepseek-v4.1-flash-1017" &&
-			key == "reasoning_effort" && value == "auto" {
-			continue
-		}
-
-		if provider == "cloudflare" && model == "@cf/thinkingmachines/inkling-2-small" &&
-			key == "reasoning_effort" && value == "xhigh" {
-			errAdd(key, value, `Inkling 2 Small does not support "xhigh" reasoning effort.`)
+		if provider == "cloudflare" && key == "reasoning_effort" && value == "auto" &&
+			oneOf(model, "@cf/deepseek-ai/deepseek-v4.1-flash-1017", "@cf/thinkingmachines/inkling-2-small") {
 			continue
 		}
 

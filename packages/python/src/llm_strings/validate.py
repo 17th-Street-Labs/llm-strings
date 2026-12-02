@@ -125,16 +125,9 @@ def validate(connection_string: str, strict: bool = False) -> List[ValidationIss
                 continue
 
         if (
-            provider == "cloudflare" and model == "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
-            and key == "reasoning_effort" and value == "auto"
+            provider == "cloudflare" and key == "reasoning_effort" and value == "auto"
+            and model in ("@cf/deepseek-ai/deepseek-v4.1-flash-1017", "@cf/thinkingmachines/inkling-2-small")
         ):
-            continue
-
-        if (
-            provider == "cloudflare" and model == "@cf/thinkingmachines/inkling-2-small"
-            and key == "reasoning_effort" and value == "xhigh"
-        ):
-            add(key, value, 'Inkling 2 Small does not support "xhigh" reasoning effort.')
             continue
 
         sub_spec: Optional[Dict[str, Any]] = None

@@ -185,24 +185,13 @@ pub fn validate(
         }
 
         if provider == "cloudflare"
-            && model == "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
             && key == "reasoning_effort"
             && value == "auto"
+            && matches!(
+                model,
+                "@cf/deepseek-ai/deepseek-v4.1-flash-1017" | "@cf/thinkingmachines/inkling-2-small"
+            )
         {
-            continue;
-        }
-
-        if provider == "cloudflare"
-            && model == "@cf/thinkingmachines/inkling-2-small"
-            && key == "reasoning_effort"
-            && value == "xhigh"
-        {
-            add(
-                key,
-                value,
-                r#"Inkling 2 Small does not support "xhigh" reasoning effort."#.into(),
-                Severity::Error,
-            );
             continue;
         }
 

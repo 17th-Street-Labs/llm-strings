@@ -137,7 +137,13 @@ for (const [routes, queries] of [
     ],
     ["cache=true", "cache=1h", "cache_control=ephemeral"],
   ],
-  [["cloudflare/@cf/deepseek-ai/deepseek-v4.1-flash-1017"], ["effort=auto"]],
+  [
+    [
+      "cloudflare/@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+      "cloudflare/@cf/thinkingmachines/inkling-2-small",
+    ],
+    ["effort=auto"],
+  ],
   [
     ["openrouter/amazon/ergo-1.0", "vercel/amazon/ergo-1.0"],
     ["max=8192", "effort=high"],

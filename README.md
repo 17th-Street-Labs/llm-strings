@@ -655,9 +655,10 @@ For example, `llm://cloudflare/@cf/deepseek-ai/deepseek-v4.1-flash-1017?effort=h
 uses `api.cloudflare.com`. Set your client's base URL to
 `https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1`.
 Inkling 2 Small is available as `@cf/thinkingmachines/inkling-2-small`.
-The REST API accepts `effort=max` for this model. Cloudflare's AI SDK adapter
+The REST API accepts `effort=max` for both models. Cloudflare's AI SDK adapter
 exposes `low`, `medium`, `high`, and `null`. The provider-options helper
-maps `none` to `null` and returns only settings the adapter can represent.
+maps `auto` to `high` and `none` to `null`. Use the REST API for explicit
+`minimal`, `xhigh`, or `max` settings.
 [Workers AI compatibility](https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/)
 · [Cloudflare AI SDK options](https://developers.cloudflare.com/agents/models/ai-sdk/)
 
@@ -671,8 +672,9 @@ On Bedrock, use `global.amazon.ergo-1.0` or `us.amazon.ergo-1.0` for Ergo,
 and `global.moonshotai.kimi-k3.1` for Kimi K3.1.
 Normalization uses Bedrock Converse parameter names. Speech models such as
 `amazon.nova-2-5-sonic` require their own bidirectional streaming client.
-For Ergo, `cache=true` enables a cache point. Place the point in the
-system prompt or tools and let Bedrock select the TTL.
+For Ergo, `cache=true` produces an explicit cache setting. Attach the checkpoint
+to the system prompt or tools after a prefix of at least 1,024 tokens. Bedrock
+uses a 30-minute TTL.
 [Ergo](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html)
 · [Prompt caching](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html)
 · [Kimi](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-1-highspeed.html)

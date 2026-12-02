@@ -706,6 +706,7 @@ const PROVIDER_OPTION_HANDLERS: Record<
   xai: (options, key, value) => addOpenAiOption(options, key, value, "xai"),
   cloudflare: (options, key, value) => {
     if (key !== "reasoning_effort") return;
+    if (value === "auto") value = "high";
     if (value === "none") {
       setProviderOption(options, "cloudflare", "reasoningEffort", null);
     } else if (["low", "medium", "high"].includes(value)) {

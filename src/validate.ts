@@ -196,26 +196,14 @@ export function validate(
 
     if (
       provider === "cloudflare" &&
-      config.model === "@cf/deepseek-ai/deepseek-v4.1-flash-1017" &&
       key === "reasoning_effort" &&
-      value === "auto"
+      value === "auto" &&
+      [
+        "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "@cf/thinkingmachines/inkling-2-small",
+      ].includes(config.model)
     ) {
       // Cloudflare documents auto as a compatibility alias for high.
-      continue;
-    }
-
-    if (
-      provider === "cloudflare" &&
-      config.model === "@cf/thinkingmachines/inkling-2-small" &&
-      key === "reasoning_effort" &&
-      value === "xhigh"
-    ) {
-      issues.push({
-        param: key,
-        value,
-        severity: "error",
-        message: 'Inkling 2 Small does not support "xhigh" reasoning effort.',
-      });
       continue;
     }
 
