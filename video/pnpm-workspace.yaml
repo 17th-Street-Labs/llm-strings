@@ -3,6 +3,8 @@ allowBuilds:
 minimumReleaseAge: 1900
 minimumReleaseAgeStrict: true
 overrides:
+  'ws@>=8 <8.23.0': 8.23.0
+  'terser@>=5 <5.51.3': 5.51.3
   'cross-spawn@>=7 <7.1.0': 7.1.2
   baseline-browser-mapping: 2.11.26
   fast-uri: 3.1.9
