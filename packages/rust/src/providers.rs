@@ -244,6 +244,7 @@ pub fn detect_provider(host: &str) -> Option<&'static str> {
     }
     let table: &[(&[&str], &'static str)] = &[
         (&["xai", "x.ai", "api.x.ai"], "xai"),
+        (&["cloudflare", "api.cloudflare.com"], "cloudflare"),
         (&["meta", "meta.ai", "api.meta.ai"], "meta"),
         (&["groq", "groq.com", "api.groq.com"], "groq"),
         (&["fal", "fal.run", "fal.ai"], "fal"),
@@ -367,18 +368,31 @@ pub fn detect_bedrock_model_family(model: &str) -> Option<&'static str> {
         .find(|f| parts.contains(f))
 }
 
-/// Whether a Bedrock model supports prompt caching (Claude and Nova).
+pub(crate) fn is_bedrock_ergo_model(model: &str) -> bool {
+    matches!(
+        model_leaf_name(model).as_str(),
+        "amazon.ergo-1.0" | "us.amazon.ergo-1.0" | "global.amazon.ergo-1.0"
+    )
+}
+
+/// Whether a Bedrock model supports explicit prompt caching.
 pub fn bedrock_supports_caching(model: &str) -> bool {
     match detect_bedrock_model_family(model) {
         Some("anthropic") => true,
         Some("amazon") => {
             let leaf = model_leaf_name(model);
             let parts: Vec<&str> = leaf.split('.').collect();
-            parts
-                .iter()
-                .position(|p| *p == "amazon")
-                .and_then(|i| parts.get(i + 1))
-                .is_some_and(|n| !n.is_empty() && model_matches_family(n, "nova"))
+            let Some(i) = parts.iter().position(|p| *p == "amazon") else {
+                return false;
+            };
+            if is_bedrock_ergo_model(model) {
+                return true;
+            }
+            parts.get(i + 1).is_some_and(|name| {
+                model_matches_family(name, "nova")
+                    && !model_matches_family(name, "nova-2-sonic")
+                    && !model_matches_family(name, "nova-2-5-sonic")
+            })
         }
         _ => false,
     }

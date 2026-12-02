@@ -15,6 +15,7 @@ export const HOST_ALIASES = {
   xai: "api.x.ai",
   grok: "api.x.ai",
   meta: "api.meta.ai",
+  cloudflare: "api.cloudflare.com",
   groq: "api.groq.com",
   fal: "fal.run",
   deepinfra: "api.deepinfra.com",

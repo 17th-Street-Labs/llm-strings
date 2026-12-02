@@ -538,3 +538,105 @@ describe("November model API contracts", () => {
     }
   });
 });
+
+describe("December model routes", () => {
+  it.each(["muse-wonder-1.0", "muse-ember-1.0", "muse-spark-1.3"])(
+    "supports native reasoning for %s",
+    (model) => {
+      const route = `llm://meta/${model}`;
+      const url = `${route}?effort=max&max_completion_tokens=4096`;
+      expect(validate(url, { strict: true })).toEqual([]);
+      expect(createAiSdkProviderOptions(url).providerOptions).toEqual({
+        meta: { reasoningEffort: "max", maxCompletionTokens: 4096 },
+      });
+      expect(validate(`${route}?effort=none`)).toMatchObject([
+        { param: "reasoning_effort", severity: "error" },
+      ]);
+    },
+  );
+
+  it.each(["muse-spark-1.1", "muse-spark-1.2", "muse-spark-1.3-contributor"])(
+    "retains legacy Muse settings for %s",
+    (model) => {
+      expect(validate(`llm://meta/${model}?effort=xhigh`)).toEqual([]);
+      expect(validate(`llm://meta/${model}?effort=max`)).toMatchObject([
+        { param: "reasoning_effort", severity: "error" },
+      ]);
+    },
+  );
+
+  it.each(["cloudflare", "api.cloudflare.com"])(
+    "preserves the Workers AI model namespace through %s",
+    (host) => {
+      const model = "@cf/deepseek-ai/deepseek-v4.1-flash-1017";
+      const url = `llm://${host}/${model}?effort=high&max=8192`;
+      expect(parse(url).host).toBe("api.cloudflare.com");
+      expect(parse(build(parse(url))).model).toBe(model);
+      expect(normalize(parse(url))).toMatchObject({
+        provider: "cloudflare",
+        config: { params: { reasoning_effort: "high", max_tokens: "8192" } },
+      });
+      expect(validate(url, { strict: true })).toEqual([]);
+      expect(createAiSdkProviderOptions(url).providerOptions).toEqual({
+        cloudflare: { reasoningEffort: "high" },
+      });
+      expect(
+        createAiSdkProviderOptions(`llm://${host}/${model}?effort=none`)
+          .providerOptions,
+      ).toEqual({ cloudflare: { reasoningEffort: null } });
+      for (const effort of ["auto", "minimal", "medium", "xhigh", "max"]) {
+        expect(
+          validate(`llm://${host}/${model}?effort=${effort}`, { strict: true }),
+        ).toEqual([]);
+      }
+    },
+  );
+
+  it.each([
+    "global.amazon.ergo-1.0",
+    "us.amazon.ergo-1.0",
+    "global.moonshotai.kimi-k3.1",
+    "global.xai.grok-4.7",
+  ])("keeps the Bedrock profile and Converse params for %s", (model) => {
+    const url = `llm://bedrock/${model}?max=8192`;
+    expect(parse(build(parse(url))).model).toBe(model);
+    expect(normalize(parse(url))).toMatchObject({
+      provider: "bedrock",
+      config: { params: { maxTokens: "8192" } },
+    });
+    expect(validate(url, { strict: true })).toEqual([]);
+  });
+
+  it("accepts Inkling 2 Small reasoning compatibility aliases", () => {
+    const route = "llm://cloudflare/@cf/thinkingmachines/inkling-2-small";
+    for (const effort of ["max", "minimal", "medium", "auto", "xhigh"]) {
+      expect(validate(`${route}?effort=${effort}`, { strict: true })).toEqual(
+        [],
+      );
+    }
+    expect(
+      createAiSdkProviderOptions(`${route}?effort=auto`).providerOptions,
+    ).toEqual({
+      cloudflare: { reasoningEffort: "high" },
+    });
+  });
+
+  it.each(["global.amazon.ergo-1.0", "us.amazon.ergo-1.0"])(
+    "uses the model-default cache TTL for %s",
+    (model) => {
+      const route = `llm://bedrock/${model}`;
+      expect(normalize(parse(`${route}?cache=true`)).config.params).toEqual({
+        cache_control: "ephemeral",
+      });
+      expect(validate(`${route}?cache=true`, { strict: true })).toEqual([]);
+      expect(validate(`${route}?cache=1h`)).toMatchObject([
+        { param: "cache_ttl", severity: "error" },
+      ]);
+    },
+  );
+
+  it("keeps Nova Sonic out of the text prompt cache rule", () => {
+    const config = parse("llm://bedrock/amazon.nova-2-5-sonic?cache=true");
+    expect(normalize(config).config.params).toEqual({});
+  });
+});

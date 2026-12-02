@@ -11,6 +11,7 @@ export type Provider =
   | "vercel"
   | "xai"
   | "meta"
+  | "cloudflare"
   | "groq"
   | "fal"
   | "deepinfra"
@@ -98,6 +99,7 @@ export const HOST_ALIASES: Record<HostAlias, string> = {
   alibaba: "dashscope-intl.aliyuncs.com",
   alibabacloud: "dashscope-intl.aliyuncs.com",
   dashscope: "dashscope-intl.aliyuncs.com",
+  cloudflare: "api.cloudflare.com",
   groq: "api.groq.com",
   fal: "fal.run",
   fireworks: "api.fireworks.ai",
@@ -295,6 +297,8 @@ export function detectProvider(host: string): Provider | undefined {
   if (hostMatches(host, "aiplatform.googleapis.com")) return "google-vertex";
   if (hostMatches(host, "xai", "x.ai", "api.x.ai")) return "xai";
   if (hostMatches(host, "meta", "meta.ai", "api.meta.ai")) return "meta";
+  if (hostMatches(host, "cloudflare", "api.cloudflare.com"))
+    return "cloudflare";
   if (hostMatches(host, "groq", "groq.com", "api.groq.com")) return "groq";
   if (hostMatches(host, "fal", "fal.run", "fal.ai")) return "fal";
   if (hostMatches(host, "deepinfra", "deepinfra.com")) return "deepinfra";
@@ -1461,6 +1465,7 @@ export const PROVIDER_DEFINITIONS: Record<Provider, ProviderDefinition> = {
   },
   xai: OPENAI_COMPATIBLE_DEF,
   meta: OPENAI_COMPATIBLE_DEF,
+  cloudflare: OPENAI_COMPATIBLE_DEF,
   groq: OPENAI_COMPATIBLE_DEF,
   fal: FAL_DEF,
   deepinfra: OPENAI_COMPATIBLE_DEF,
@@ -1640,7 +1645,12 @@ export function detectBedrockModelFamily(
   return families.find((family) => parts.includes(family));
 }
 
-/** Whether a Bedrock model supports prompt caching (Claude and Nova only). */
+/** Whether the Bedrock model or inference profile is Amazon Ergo 1.0. */
+export function isBedrockErgoModel(model: string): boolean {
+  return /^(?:(?:global|us)\.)?amazon\.ergo-1\.0$/.test(modelLeafName(model));
+}
+
+/** Whether a Bedrock model supports explicit prompt caching. */
 export function bedrockSupportsCaching(model: string): boolean {
   const family = detectBedrockModelFamily(model);
   if (family === "anthropic") return true;
@@ -1648,7 +1658,13 @@ export function bedrockSupportsCaching(model: string): boolean {
     const parts = modelLeafName(model).split(".");
     const amazonIndex = parts.indexOf("amazon");
     const modelName = amazonIndex >= 0 ? parts[amazonIndex + 1] : undefined;
-    return modelName ? modelMatchesFamily(modelName, "nova") : false;
+    if (isBedrockErgoModel(model)) return true;
+    return (
+      !!modelName &&
+      modelMatchesFamily(modelName, "nova") &&
+      !modelMatchesFamily(modelName, "nova-2-sonic") &&
+      !modelMatchesFamily(modelName, "nova-2-5-sonic")
+    );
   }
   return false;
 }

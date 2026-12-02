@@ -93,7 +93,7 @@ export function normalize(
     if (key === "cache" && provider) {
       let cacheValue = CACHE_VALUES[provider];
 
-      // Bedrock supports cache for Anthropic Claude and Amazon Nova models
+      // Only some Bedrock models support explicit cache checkpoints.
       if (provider === "bedrock" && !bedrockSupportsCaching(config.model)) {
         cacheValue = undefined;
       }

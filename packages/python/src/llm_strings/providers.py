@@ -105,6 +105,7 @@ def detect_provider(host: str) -> Optional[str]:
         return "google-vertex"
     table = [
         ("xai", ("xai", "x.ai", "api.x.ai")),
+        ("cloudflare", ("cloudflare", "api.cloudflare.com")),
         ("meta", ("meta", "meta.ai", "api.meta.ai")),
         ("groq", ("groq", "groq.com", "api.groq.com")),
         ("fal", ("fal", "fal.run", "fal.ai")),
@@ -215,6 +216,10 @@ def detect_bedrock_model_family(model: str) -> Optional[str]:
     return None
 
 
+def is_bedrock_ergo_model(model: str) -> bool:
+    return _model_leaf(model) in ("amazon.ergo-1.0", "us.amazon.ergo-1.0", "global.amazon.ergo-1.0")
+
+
 def bedrock_supports_caching(model: str) -> bool:
     family = detect_bedrock_model_family(model)
     if family == "anthropic":
@@ -223,7 +228,13 @@ def bedrock_supports_caching(model: str) -> bool:
         parts = _model_leaf(model).split(".")
         idx = parts.index("amazon")
         name = parts[idx + 1] if idx + 1 < len(parts) else None
-        return model_matches_family(name, "nova") if name else False
+        if is_bedrock_ergo_model(model):
+            return True
+        return bool(
+            name and model_matches_family(name, "nova")
+            and not model_matches_family(name, "nova-2-sonic")
+            and not model_matches_family(name, "nova-2-5-sonic")
+        )
     return False
 
 

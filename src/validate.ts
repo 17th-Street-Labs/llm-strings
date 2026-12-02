@@ -4,6 +4,7 @@ import {
   PARAM_SPECS,
   PROVIDER_PARAMS,
   bedrockSupportsCaching,
+  isBedrockErgoModel,
   detectBedrockModelFamily,
   modelMatchesFamily,
   isJevModel,
@@ -172,6 +173,40 @@ export function validate(
     modelMatchesFamily(config.model, "gpt-6.1-terra");
 
   for (const [key, value] of Object.entries(config.params)) {
+    if (
+      provider === "meta" &&
+      key === "reasoning_effort" &&
+      /^muse-(?:wonder-1\.0|ember-1\.0|spark-1\.(?:1|[23](?:-contributor)?))$/.test(
+        config.model,
+      ) &&
+      (value === "none" ||
+        (value === "max" &&
+          !["muse-wonder-1.0", "muse-ember-1.0", "muse-spark-1.3"].includes(
+            config.model,
+          )))
+    ) {
+      issues.push({
+        param: key,
+        value,
+        severity: "error",
+        message: `Reasoning effort "${value}" is not supported by ${config.model}.`,
+      });
+      continue;
+    }
+
+    if (
+      provider === "cloudflare" &&
+      key === "reasoning_effort" &&
+      value === "auto" &&
+      [
+        "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "@cf/thinkingmachines/inkling-2-small",
+      ].includes(config.model)
+    ) {
+      // Cloudflare documents auto as a compatibility alias for high.
+      continue;
+    }
+
     const subProviderSpecResult =
       subProvider && gatewayReverseMap
         ? lookupSubProviderSpec(key, gatewayReverseMap, subProvider)
@@ -539,12 +574,23 @@ export function validate(
         continue;
       }
 
-      // cache_control is only supported by Claude and Nova on Bedrock
+      if (key === "cache_ttl" && isBedrockErgoModel(config.model)) {
+        issues.push({
+          param: key,
+          value,
+          severity: "error",
+          message:
+            "Use cache=true for Amazon Ergo. Bedrock sets the cache TTL.",
+        });
+        continue;
+      }
+
+      // Explicit prompt caching is model-specific on Bedrock.
       if (key === "cache_control" && !bedrockSupportsCaching(config.model)) {
         issues.push({
           param: key,
           value,
-          message: `Prompt caching is only supported for Anthropic Claude and Amazon Nova models on Bedrock, not ${family ?? "unknown"} models.`,
+          message: `Explicit prompt caching is not supported for Bedrock ${family ?? "unknown"} models.`,
           severity: "error",
         });
         continue;

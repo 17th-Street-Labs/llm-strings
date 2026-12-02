@@ -78,6 +78,20 @@ module LlmStrings
         fam?(model, "claude-fable-5-2", "claude-fable-5.2", "claude-mythos-5-2", "claude-mythos-5.2")
 
       params.each do |key, value|
+        if provider == "meta" && key == "reasoning_effort"
+          full_effort = %w[muse-wonder-1.0 muse-ember-1.0 muse-spark-1.3].include?(model)
+          limited_effort = %w[muse-spark-1.1 muse-spark-1.2 muse-spark-1.2-contributor muse-spark-1.3-contributor].include?(model)
+          if (full_effort && value == "none") || (limited_effort && %w[none max].include?(value))
+            add.call(key, value, "Reasoning effort \"#{value}\" is not supported by #{model}.")
+            next
+          end
+        end
+
+        if provider == "cloudflare" && key == "reasoning_effort" && value == "auto" &&
+           %w[@cf/deepseek-ai/deepseek-v4.1-flash-1017 @cf/thinkingmachines/inkling-2-small].include?(model)
+          next
+        end
+
         sub_spec = nil
         if sub_provider
           canonical = gateway_reverse.fetch(key, key)
@@ -244,9 +258,13 @@ module LlmStrings
             add.call(key, value, "\"topK\" is not supported by #{family} models on Bedrock.")
             next
           end
+          if key == "cache_ttl" && P.bedrock_ergo_model?(model)
+            add.call(key, value, "Use cache=true for Amazon Ergo. Bedrock sets the cache TTL.")
+            next
+          end
           if key == "cache_control" && !P.bedrock_supports_caching?(model)
             add.call(key, value,
-                     "Prompt caching is only supported for Anthropic Claude and Amazon Nova models on Bedrock, not #{family || 'unknown'} models.")
+                     "Explicit prompt caching is not supported for Bedrock #{family || 'unknown'} models.")
             next
           end
         end

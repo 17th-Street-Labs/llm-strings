@@ -615,6 +615,7 @@
         { id:"bedrock",    name:"AWS Bedrock",    host:"bedrock-runtime.us-east-1.amazonaws.com", color:"#ff9900" },
         { id:"openrouter", name:"OpenRouter", host:"openrouter.ai",                           color:"#818cf8" },
         { id:"vercel",     name:"Vercel",     host:"gateway.ai.vercel.app",                   color:"#a0a0b0" },
+        { id:"cloudflare", name:"Cloudflare Workers AI", host:"api.cloudflare.com", color:"#f6821f" },
         { id:"meta",       name:"Meta",       host:"api.meta.ai",                             color:"#0866ff" },
       ];
 
@@ -624,10 +625,11 @@
         google:     ["gemini-4-neon","gemini-4-hydrogen","gemini-4-carbon","gemini-4-argon","gemini-3.6-flash","gemini-3.5-flash-lite"],
         mistral:    ["mistral-large-4","mistral-medium-latest","mistral-small-latest","codestral-latest","magistral-medium-latest"],
         cohere:     ["command-a-03-2025"],
-        bedrock:    ["global.anthropic.claude-fable-5-2","anthropic.claude-opus-5-5","anthropic.claude-sonnet-5-5","anthropic.claude-haiku-5-5","amazon.nova-2-lite-v1:0","global.amazon.nova-2-lite-v1:0"],
-        openrouter: ["openai/gpt-6.2-sol","openai/gpt-6.2-astra","anthropic/claude-fable-5.2","anthropic/claude-sonnet-5.5","anthropic/claude-haiku-5.5","google/gemini-4-neon","google/gemini-3.8-flash","meta/muse-spark-1.3","mistralai/mistral-large-4-0","deepseek/deepseek-v4.1-flash-1017","moonshotai/kimi-k3.1-pro","qwen/qwen4-max","z-ai/glm-5.3"],
-        vercel:     ["openai/gpt-6.2-sol","openai/gpt-6.2-astra","anthropic/claude-fable-5.2","anthropic/claude-sonnet-5.5","anthropic/claude-haiku-5.5","google/gemini-4-neon","google/gemini-3.8-flash","mistral/mistral-large-4","deepseek/deepseek-v4.1-flash-1017","moonshotai/kimi-k3.1-pro","alibaba/qwen4-max","zai/glm-5.3"],
-        meta:       ["muse-spark-1.3","muse-spark-1.2","muse-spark-1.1"],
+        bedrock:    ["global.amazon.ergo-1.0","us.amazon.ergo-1.0","global.moonshotai.kimi-k3.1","global.xai.grok-4.7","amazon.nova-2-5-sonic","global.anthropic.claude-fable-5-2","anthropic.claude-opus-5-5","anthropic.claude-sonnet-5-5","anthropic.claude-haiku-5-5","amazon.nova-2-lite-v1:0","global.amazon.nova-2-lite-v1:0"],
+        openrouter: ["openai/gpt-6.2-sol","openai/gpt-6.2-astra","anthropic/claude-fable-5.2","anthropic/claude-sonnet-5.5","anthropic/claude-haiku-5.5","google/gemini-4-neon","google/gemini-3.8-flash","meta/muse-wonder","meta/muse-ember","meta/muse-spark-1.3","amazon/ergo-1.0","mistralai/mistral-large-4-0","deepseek/deepseek-v4.1-flash-1017","moonshotai/kimi-k3.1-pro","qwen/qwen4-max","z-ai/glm-5.3"],
+        vercel:     ["openai/gpt-6.2-sol","openai/gpt-6.2-astra","anthropic/claude-fable-5.2","anthropic/claude-sonnet-5.5","anthropic/claude-haiku-5.5","google/gemini-4-neon","google/gemini-3.8-flash","meta/muse-wonder-1.0","amazon/ergo-1.0","mistral/mistral-large-4","deepseek/deepseek-v4.1-flash-1017","moonshotai/kimi-k3.1-pro","alibaba/qwen4-max","zai/glm-5.3"],
+        meta:       ["muse-spark-1.3","muse-wonder-1.0","muse-ember-1.0"],
+        cloudflare: ["@cf/thinkingmachines/inkling-2-small","@cf/deepseek-ai/deepseek-v4.1-flash-1017","@cf/zai-org/glm-5.3","@cf/google/gemma-4-26b-a4b-it","@cf/qwen/qwen3.8-27b"],
       };
 
       const PARAM_SPECS = {
@@ -726,6 +728,13 @@
           stream:            { type:"boolean",                def:false, desc:"Stream partial responses" },
           effort:            { type:"enum", values:["none","minimal","low","medium","high","xhigh","max"], def:"medium", desc:"Reasoning effort level" },
         },
+        cloudflare: {
+          temperature: { type:"number", min:0, max:2, def:1, desc:"Controls randomness" },
+          max_tokens:  { type:"number", min:1, def:4096, desc:"Maximum output tokens" },
+          top_p:       { type:"number", min:0, max:1, def:1, desc:"Nucleus sampling probability" },
+          stream:      { type:"boolean", def:false, desc:"Stream partial responses" },
+          effort:      { type:"enum", values:["none","low","high","max"], def:"", desc:"Reasoning effort where supported by the model" },
+        },
         meta: {
           temperature:       { type:"number", min:0,  max:2,   def:0.7,      desc:"Controls randomness (0–2)" },
           max_tokens:        { type:"number", min:1,            def:4096,     desc:"Maximum output tokens" },
@@ -736,7 +745,7 @@
           n:                 { type:"number", min:1,            def:1,        desc:"Number of completions" },
           seed:              { type:"number",                   def:"",       desc:"Random seed for determinism" },
           stream:            { type:"boolean",                  def:false,    desc:"Stream partial responses" },
-          effort:            { type:"enum", values:["none","minimal","low","medium","high","xhigh"], def:"medium", desc:"Reasoning effort level" },
+          effort:            { type:"enum", values:["minimal","low","medium","high","xhigh","max"], def:"", desc:"Reasoning effort level" },
         },
       };
 
@@ -756,6 +765,7 @@
         if (h.includes("openrouter")) return "openrouter";
         if (h.includes("gateway.ai.vercel")) return "vercel";
         if (h.includes("amazonaws") || h.includes("bedrock")) return "bedrock";
+        if (h === "cloudflare" || h === "api.cloudflare.com") return "cloudflare";
         if (h.includes("meta.ai")) return "meta";
         if (h.includes("openai")) return "openai";
         if (h.includes("anthropic") || h.includes("claude")) return "anthropic";
@@ -797,10 +807,50 @@
         return /^(?:o\d+|gpt-[5-9])(?:[.-]|$)/.test((model||"").replace(/^.*\//,""));
       }
 
+      function isErgoModel(model) {
+        return /^(?:(?:global|us)\.)?amazon\.ergo-1\.0$/.test((model || "").toLowerCase().split("/").pop());
+      }
+
+      function modelParamSpecs(provider, model) {
+        const specs = PARAM_SPECS[provider] || {};
+        if (provider === "bedrock") {
+          if (model === "amazon.nova-2-5-sonic") return {};
+          if (isErgoModel(model)) {
+            const ergo = { ...specs };
+            delete ergo.cache_ttl;
+            delete ergo.top_k;
+            ergo.cache = { ...specs.cache, values: ["true","ephemeral"], def: "true" };
+            return ergo;
+          }
+        }
+        if (provider === "cloudflare") {
+          const modelEfforts = {
+            "@cf/deepseek-ai/deepseek-v4.1-flash-1017": ["none","low","high","max","auto","minimal","medium","xhigh"],
+            "@cf/thinkingmachines/inkling-2-small": ["none","minimal","low","medium","high","max","auto","xhigh"],
+            "@cf/zai-org/glm-5.3": ["low","high","max","none","minimal","medium","xhigh"],
+          };
+          if (Object.hasOwn(modelEfforts, model)) {
+            return { ...specs, effort: { ...specs.effort, values: modelEfforts[model] } };
+          }
+          const general = { ...specs };
+          delete general.effort;
+          return general;
+        }
+        if (provider === "meta" && /^muse-spark-1\.(?:[12]|[23]-contributor)$/.test(model)) {
+          return { ...specs, effort: { ...specs.effort, values: specs.effort.values.filter(value => value !== "max") } };
+        }
+        return specs;
+      }
+
       function validateConfig(provider, model, params) {
         const issues = [];
-        const specs = PARAM_SPECS[provider] || {};
+        const specs = modelParamSpecs(provider, model);
         for (const [name, value] of Object.entries(params)) {
+          if (provider === "bedrock" && isErgoModel(model) &&
+              (name === "cache_ttl" || (name === "cache" && /^\d+[smhd]$/.test(value)))) {
+            issues.push({ param:name, severity:"error", msg:"Use cache=true for Amazon Ergo. Bedrock sets the cache TTL." });
+            continue;
+          }
           const spec = specs[name];
           if (!spec) { issues.push({ param:name, severity:"warning", msg:"Unknown parameter for this provider" }); continue; }
           if (spec.type === "number") {
@@ -835,6 +885,7 @@
 
       function ProviderIcon({ id, size=20 }) {
         const provider = PROVIDERS.find(p => p.id === id);
+        if (id === "cloudflare") return <span className="provider-logo-frame" aria-hidden="true">CF</span>;
         const filename = id === "google" ? "google-lg.png" : `${id}.svg`;
         return <span className="provider-logo-frame"><img className="provider-logo" src={`./assets/providers/${filename}`} alt={provider ? `${provider.name} logo` : "Provider logo"} width={size} height={size} /></span>;
       }
@@ -1308,7 +1359,7 @@
 
         const provider     = detectProvider(host);
         const providerMeta = PROVIDERS.find(p => p.id === provider);
-        const specs        = PARAM_SPECS[provider] || {};
+        const specs        = modelParamSpecs(provider, model);
 
         const issues  = useMemo(() => validateConfig(provider, model, params), [provider, model, params]);
         const issueMap = useMemo(() => { const m = {}; issues.forEach(i => { if (!m[i.param]) m[i.param] = i; }); return m; }, [issues]);

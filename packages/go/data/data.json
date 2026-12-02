@@ -15,6 +15,7 @@
     "alibaba": "dashscope-intl.aliyuncs.com",
     "alibabacloud": "dashscope-intl.aliyuncs.com",
     "dashscope": "dashscope-intl.aliyuncs.com",
+    "cloudflare": "api.cloudflare.com",
     "groq": "api.groq.com",
     "fal": "fal.run",
     "fireworks": "api.fireworks.ai",
@@ -1651,6 +1652,178 @@
       }
     },
     "meta": {
+      "params": {
+        "temperature": "temperature",
+        "max_tokens": "max_tokens",
+        "max_completion_tokens": "max_completion_tokens",
+        "top_p": "top_p",
+        "top_k": "top_k",
+        "frequency_penalty": "frequency_penalty",
+        "presence_penalty": "presence_penalty",
+        "stop": "stop",
+        "n": "n",
+        "seed": "seed",
+        "stream": "stream",
+        "effort": "reasoning_effort",
+        "min_p": "min_p",
+        "repetition_penalty": "repetition_penalty",
+        "response_format": "response_format",
+        "tools": "tools",
+        "tool_choice": "tool_choice",
+        "logit_bias": "logit_bias",
+        "logprobs": "logprobs",
+        "top_logprobs": "top_logprobs",
+        "parallel_tool_calls": "parallel_tool_calls",
+        "structured_outputs": "structured_outputs",
+        "verbosity": "verbosity",
+        "user": "user",
+        "include_reasoning": "include_reasoning"
+      },
+      "specs": {
+        "temperature": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 0.7,
+          "description": "Controls randomness"
+        },
+        "max_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum output tokens"
+        },
+        "max_completion_tokens": {
+          "type": "number",
+          "min": 1,
+          "default": 4096,
+          "description": "Maximum completion tokens (reasoning models)"
+        },
+        "top_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "description": "Nucleus sampling"
+        },
+        "top_k": {
+          "type": "number",
+          "min": 0,
+          "default": 40,
+          "description": "Top-K sampling"
+        },
+        "frequency_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize frequent tokens"
+        },
+        "presence_penalty": {
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "default": 0,
+          "description": "Penalize repeated topics"
+        },
+        "stop": {
+          "type": "string",
+          "description": "Stop sequences"
+        },
+        "n": {
+          "type": "number",
+          "min": 1,
+          "default": 1,
+          "description": "Completions count"
+        },
+        "seed": {
+          "type": "number",
+          "description": "Random seed"
+        },
+        "stream": {
+          "type": "boolean",
+          "default": false,
+          "description": "Stream response"
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium",
+          "description": "Reasoning effort"
+        },
+        "min_p": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "description": "Minimum token probability sampling"
+        },
+        "repetition_penalty": {
+          "type": "number",
+          "min": 0,
+          "description": "Token repetition penalty"
+        },
+        "response_format": {
+          "type": "json",
+          "description": "Structured response format"
+        },
+        "tools": {
+          "type": "json",
+          "description": "Tool definitions"
+        },
+        "tool_choice": {
+          "type": "json",
+          "description": "Tool selection mode or object"
+        },
+        "logit_bias": {
+          "type": "json",
+          "description": "Token logit bias map"
+        },
+        "logprobs": {
+          "type": "boolean",
+          "description": "Return token log probabilities"
+        },
+        "top_logprobs": {
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "description": "Number of most likely tokens to return"
+        },
+        "parallel_tool_calls": {
+          "type": "boolean",
+          "description": "Allow parallel tool calls"
+        },
+        "structured_outputs": {
+          "type": "boolean",
+          "description": "Require structured output support"
+        },
+        "verbosity": {
+          "type": "string",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Response verbosity"
+        },
+        "user": {
+          "type": "string",
+          "description": "End-user identifier"
+        },
+        "include_reasoning": {
+          "type": "boolean",
+          "description": "Include reasoning in the response"
+        }
+      }
+    },
+    "cloudflare": {
       "params": {
         "temperature": "temperature",
         "max_tokens": "max_tokens",

@@ -649,3 +649,33 @@ for GPT-6 Astra/Sol/Luna, Claude Opus 5.5/Fable 5.1/Sonnet 5, Grok 4.7,
 and TypeSafe Jev. Jev uses OpenRouter's Decisions API, not chat completions.
 Use `isJevModel` from `llm-strings/providers` to recognize its model route;
 `listAvailableModels` preserves declared `outputModalities`, including `decisions`.
+
+Cloudflare Workers AI connection strings preserve the `@cf/` model namespace.
+For example, `llm://cloudflare/@cf/deepseek-ai/deepseek-v4.1-flash-1017?effort=high`
+uses `api.cloudflare.com`. Set your client's base URL to
+`https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1`.
+Inkling 2 Small is available as `@cf/thinkingmachines/inkling-2-small`.
+The REST API accepts `effort=max` for both models. Cloudflare's AI SDK adapter
+exposes `low`, `medium`, `high`, and `null`. The provider-options helper
+maps `auto` to `high` and `none` to `null`. Use the REST API for explicit
+`minimal`, `xhigh`, or `max` settings.
+[Workers AI compatibility](https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/)
+· [Cloudflare AI SDK options](https://developers.cloudflare.com/agents/models/ai-sdk/)
+
+Meta's direct IDs include `muse-wonder-1.0`, `muse-ember-1.0`, and
+`muse-spark-1.3`. OpenRouter lists Wonder and Ember as `meta/muse-wonder`
+and `meta/muse-ember`. Use `max_completion_tokens` for Meta Chat Completions.
+[Meta models](https://dev.meta.ai/docs/choose-a-model)
+· [OpenRouter Meta catalog](https://openrouter.ai/meta)
+
+On Bedrock, use `global.amazon.ergo-1.0` or `us.amazon.ergo-1.0` for Ergo,
+and `global.moonshotai.kimi-k3.1` for Kimi K3.1.
+Normalization uses Bedrock Converse parameter names. Speech models such as
+`amazon.nova-2-5-sonic` require their own bidirectional streaming client.
+For Ergo, `cache=true` produces an explicit cache setting. Attach the checkpoint
+to the system prompt or tools after a prefix of at least 1,024 tokens. Bedrock
+uses a 30-minute TTL.
+[Ergo](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html)
+· [Prompt caching](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html)
+· [Kimi](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-1-highspeed.html)
+· [Nova 2.5 Sonic](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.html)

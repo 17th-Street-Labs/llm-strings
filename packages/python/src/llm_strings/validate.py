@@ -11,6 +11,7 @@ from .providers import (
     PARAM_SPECS,
     PROVIDER_PARAMS,
     bedrock_supports_caching,
+    is_bedrock_ergo_model,
     detect_bedrock_model_family,
     is_jev_model,
     model_matches_family,
@@ -113,6 +114,22 @@ def validate(connection_string: str, strict: bool = False) -> List[ValidationIss
     )
 
     for key, value in params.items():
+        if provider == "meta" and key == "reasoning_effort":
+            full_effort = model in ("muse-wonder-1.0", "muse-ember-1.0", "muse-spark-1.3")
+            limited_effort = model in (
+                "muse-spark-1.1", "muse-spark-1.2",
+                "muse-spark-1.2-contributor", "muse-spark-1.3-contributor",
+            )
+            if (full_effort and value == "none") or (limited_effort and value in ("none", "max")):
+                add(key, value, f'Reasoning effort "{value}" is not supported by {model}.', "error")
+                continue
+
+        if (
+            provider == "cloudflare" and key == "reasoning_effort" and value == "auto"
+            and model in ("@cf/deepseek-ai/deepseek-v4.1-flash-1017", "@cf/thinkingmachines/inkling-2-small")
+        ):
+            continue
+
         sub_spec: Optional[Dict[str, Any]] = None
         if sub_provider and gateway_reverse is not None:
             canonical = gateway_reverse.get(key, key)
@@ -313,11 +330,14 @@ def validate(connection_string: str, strict: bool = False) -> List[ValidationIss
             if key == "topK" and family and family not in ("anthropic", "cohere", "mistral"):
                 add(key, value, '"topK" is not supported by %s models on Bedrock.' % family)
                 continue
+            if key == "cache_ttl" and is_bedrock_ergo_model(model):
+                add(key, value, "Use cache=true for Amazon Ergo. Bedrock sets the cache TTL.")
+                continue
             if key == "cache_control" and not bedrock_supports_caching(model):
                 add(
                     key,
                     value,
-                    "Prompt caching is only supported for Anthropic Claude and Amazon Nova models on Bedrock, not %s models."
+                    "Explicit prompt caching is not supported for Bedrock %s models."
                     % (family or "unknown"),
                 )
                 continue
