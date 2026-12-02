@@ -34,6 +34,7 @@ module LlmStrings
 
     # [provider, domains] in the same order as the TypeScript detectProvider().
     TABLE1 = [
+      ["cloudflare", %w[cloudflare api.cloudflare.com]],
       ["xai", %w[xai x.ai api.x.ai]], ["meta", %w[meta meta.ai api.meta.ai]],
       ["groq", %w[groq groq.com api.groq.com]], ["fal", %w[fal fal.run fal.ai]],
       ["deepinfra", %w[deepinfra deepinfra.com]],
@@ -154,6 +155,10 @@ module LlmStrings
       BEDROCK_FAMILIES.find { |f| parts.include?(f) }
     end
 
+    def bedrock_ergo_model?(model)
+      %w[amazon.ergo-1.0 us.amazon.ergo-1.0 global.amazon.ergo-1.0].include?(model_leaf(model))
+    end
+
     def bedrock_supports_caching?(model)
       family = detect_bedrock_model_family(model)
       return true if family == "anthropic"
@@ -161,7 +166,11 @@ module LlmStrings
         parts = model_leaf(model).split(".", -1)
         idx = parts.index("amazon")
         name = idx ? parts[idx + 1] : nil
-        return name && !name.empty? ? model_matches_family?(name, "nova") : false
+        return true if bedrock_ergo_model?(model)
+        return false unless name
+        return model_matches_family?(name, "nova") &&
+          !model_matches_family?(name, "nova-2-sonic") &&
+          !model_matches_family?(name, "nova-2-5-sonic")
       end
       false
     end

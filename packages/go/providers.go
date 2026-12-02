@@ -135,6 +135,7 @@ var hostRules = []struct {
 	domains  []string
 }{
 	{"xai", []string{"xai", "x.ai", "api.x.ai"}},
+	{"cloudflare", []string{"cloudflare", "api.cloudflare.com"}},
 	{"meta", []string{"meta", "meta.ai", "api.meta.ai"}},
 	{"groq", []string{"groq", "groq.com", "api.groq.com"}},
 	{"fal", []string{"fal", "fal.run", "fal.ai"}},
@@ -301,7 +302,11 @@ func DetectBedrockModelFamily(model string) string {
 	return ""
 }
 
-// BedrockSupportsCaching reports whether a Bedrock model supports prompt caching (Claude and Nova).
+func isBedrockErgoModel(model string) bool {
+	return oneOf(modelLeafName(model), "amazon.ergo-1.0", "us.amazon.ergo-1.0", "global.amazon.ergo-1.0")
+}
+
+// BedrockSupportsCaching reports whether a Bedrock model supports explicit prompt caching.
 func BedrockSupportsCaching(model string) bool {
 	switch DetectBedrockModelFamily(model) {
 	case "anthropic":
@@ -309,7 +314,16 @@ func BedrockSupportsCaching(model string) bool {
 	case "amazon":
 		parts := strings.Split(modelLeafName(model), ".")
 		i := indexOf(parts, "amazon")
-		return i >= 0 && i+1 < len(parts) && parts[i+1] != "" && ModelMatchesFamily(parts[i+1], "nova")
+		if i < 0 || i+1 >= len(parts) {
+			return false
+		}
+		name := parts[i+1]
+		if isBedrockErgoModel(model) {
+			return true
+		}
+		return ModelMatchesFamily(name, "nova") &&
+			!ModelMatchesFamily(name, "nova-2-sonic") &&
+			!ModelMatchesFamily(name, "nova-2-5-sonic")
 	}
 	return false
 }

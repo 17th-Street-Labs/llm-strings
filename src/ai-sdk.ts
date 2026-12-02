@@ -37,6 +37,7 @@ const PROVIDER_OPTION_KEYS: Record<Provider, ProviderOptionsKey> = {
   openrouter: "openrouter",
   vercel: "gateway",
   xai: "xai",
+  cloudflare: "cloudflare",
   meta: "meta",
   groq: "groq",
   fal: "fal",
@@ -703,6 +704,14 @@ const PROVIDER_OPTION_HANDLERS: Record<
   bedrock: addBedrockOption,
   openrouter: addOpenRouterOption,
   xai: (options, key, value) => addOpenAiOption(options, key, value, "xai"),
+  cloudflare: (options, key, value) => {
+    if (key !== "reasoning_effort") return;
+    if (value === "none") {
+      setProviderOption(options, "cloudflare", "reasoningEffort", null);
+    } else if (["low", "medium", "high"].includes(value)) {
+      setProviderOption(options, "cloudflare", "reasoningEffort", value);
+    }
+  },
   meta: (options, key, value) => addOpenAiOption(options, key, value, "meta"),
   groq: (options, key, value) => addOpenAiOption(options, key, value, "groq"),
   fal: (options, key, value) =>

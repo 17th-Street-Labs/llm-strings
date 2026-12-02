@@ -149,6 +149,26 @@ func Validate(connectionString string, opts ValidateOptions) ([]ValidationIssue,
 	for _, key := range config.Params.keys {
 		value := config.Params.vals[key]
 
+		if provider == "meta" && key == "reasoning_effort" {
+			fullEffort := oneOf(model, "muse-wonder-1.0", "muse-ember-1.0", "muse-spark-1.3")
+			limitedEffort := oneOf(model, "muse-spark-1.1", "muse-spark-1.2", "muse-spark-1.2-contributor", "muse-spark-1.3-contributor")
+			if (fullEffort && value == "none") || (limitedEffort && oneOf(value, "none", "max")) {
+				errAdd(key, value, fmt.Sprintf("Reasoning effort \"%s\" is not supported by %s.", value, model))
+				continue
+			}
+		}
+
+		if provider == "cloudflare" && model == "@cf/deepseek-ai/deepseek-v4.1-flash-1017" &&
+			key == "reasoning_effort" && value == "auto" {
+			continue
+		}
+
+		if provider == "cloudflare" && model == "@cf/thinkingmachines/inkling-2-small" &&
+			key == "reasoning_effort" && value == "xhigh" {
+			errAdd(key, value, `Inkling 2 Small does not support "xhigh" reasoning effort.`)
+			continue
+		}
+
 		var subSpec *paramSpec
 		if sub != "" {
 			canonical := key
@@ -327,12 +347,16 @@ func Validate(connectionString string, opts ValidateOptions) ([]ValidationIssue,
 				errAdd(key, value, fmt.Sprintf("\"topK\" is not supported by %s models on Bedrock.", family))
 				continue
 			}
+			if key == "cache_ttl" && isBedrockErgoModel(model) {
+				errAdd(key, value, "Use cache=true for Amazon Ergo. Bedrock sets the cache TTL.")
+				continue
+			}
 			if key == "cache_control" && !BedrockSupportsCaching(model) {
 				shown := family
 				if shown == "" {
 					shown = "unknown"
 				}
-				errAdd(key, value, fmt.Sprintf("Prompt caching is only supported for Anthropic Claude and Amazon Nova models on Bedrock, not %s models.", shown))
+				errAdd(key, value, fmt.Sprintf("Explicit prompt caching is not supported for Bedrock %s models.", shown))
 				continue
 			}
 		}

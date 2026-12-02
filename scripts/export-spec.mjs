@@ -89,6 +89,62 @@ const inputs = hosts.flatMap((host) =>
 for (const [routes, queries] of [
   [
     [
+      "meta/muse-wonder-1.0",
+      "meta/muse-ember-1.0",
+      "meta/muse-spark-1.3",
+      "api.meta.ai/muse-spark-1.2-contributor",
+      "meta/muse-spark-1.3-contributor",
+      "meta/muse-spark-1.1",
+      "openrouter/meta/muse-spark-1.3",
+      "openrouter/meta/muse-wonder",
+      "openrouter/meta/muse-ember",
+      "vercel/meta/muse-wonder-1.0",
+    ],
+    ["effort=none", "effort=minimal", "effort=max", "max=4096"],
+  ],
+  [
+    [
+      "cloudflare/@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+      "cloudflare/@cf/thinkingmachines/inkling-2-small",
+      "api.cloudflare.com/@cf/zai-org/glm-5.3",
+      "cloudflare/@cf/google/gemma-4-26b-a4b-it",
+      "cloudflare/@cf/qwen/qwen3.8-27b",
+    ],
+    [
+      "max=4096&temp=0.5",
+      "effort=high",
+      "effort=none",
+      "effort=medium",
+      "effort=xhigh",
+      "bogus=1",
+    ],
+  ],
+  [
+    [
+      "bedrock/global.amazon.ergo-1.0",
+      "bedrock/us.amazon.ergo-1.0",
+      "bedrock/global.moonshotai.kimi-k3.1",
+      "bedrock/global.xai.grok-4.7",
+    ],
+    ["max=8192", "top_p=0.9"],
+  ],
+  [
+    [
+      "bedrock/global.amazon.ergo-1.0",
+      "bedrock/us.amazon.ergo-1.0",
+      "bedrock/amazon.nova-2-5-sonic",
+      "bedrock/global.amazon.nova-2-lite-v1:0",
+    ],
+    ["cache=true", "cache=1h", "cache_control=ephemeral"],
+  ],
+  [["cloudflare/@cf/deepseek-ai/deepseek-v4.1-flash-1017"], ["effort=auto"]],
+  [
+    ["openrouter/amazon/ergo-1.0", "vercel/amazon/ergo-1.0"],
+    ["max=8192", "effort=high"],
+  ],
+
+  [
+    [
       "google/gemini-4-neon",
       "vertex/gemini-4-hydrogen",
       "openrouter/google/gemini-4-hydrogen",

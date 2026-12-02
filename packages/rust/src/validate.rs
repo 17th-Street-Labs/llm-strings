@@ -159,6 +159,53 @@ pub fn validate(
         .any(|family| model_matches_family(model, family));
 
     for (key, value) in config.params.iter() {
+        if provider == "meta" && key == "reasoning_effort" {
+            let full_effort = matches!(
+                model,
+                "muse-wonder-1.0" | "muse-ember-1.0" | "muse-spark-1.3"
+            );
+            let limited_effort = matches!(
+                model,
+                "muse-spark-1.1"
+                    | "muse-spark-1.2"
+                    | "muse-spark-1.2-contributor"
+                    | "muse-spark-1.3-contributor"
+            );
+            if (full_effort && value == "none")
+                || (limited_effort && matches!(value, "none" | "max"))
+            {
+                add(
+                    key,
+                    value,
+                    format!("Reasoning effort \"{value}\" is not supported by {model}."),
+                    Severity::Error,
+                );
+                continue;
+            }
+        }
+
+        if provider == "cloudflare"
+            && model == "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+            && key == "reasoning_effort"
+            && value == "auto"
+        {
+            continue;
+        }
+
+        if provider == "cloudflare"
+            && model == "@cf/thinkingmachines/inkling-2-small"
+            && key == "reasoning_effort"
+            && value == "xhigh"
+        {
+            add(
+                key,
+                value,
+                r#"Inkling 2 Small does not support "xhigh" reasoning effort."#.into(),
+                Severity::Error,
+            );
+            continue;
+        }
+
         let sub_spec = match (sub_provider, &gateway_reverse) {
             (Some(sp), Some(rev)) => {
                 let canonical = rev.get(key).copied().unwrap_or(key);
@@ -464,8 +511,20 @@ pub fn validate(
                 );
                 continue;
             }
+            if key == "cache_ttl" && is_bedrock_ergo_model(model) {
+                add(key, value, "Use cache=true for Amazon Ergo. Bedrock sets the cache TTL.".into(), Severity::Error);
+                continue;
+            }
             if key == "cache_control" && !bedrock_supports_caching(model) {
-                add(key, value, format!("Prompt caching is only supported for Anthropic Claude and Amazon Nova models on Bedrock, not {} models.", family.unwrap_or("unknown")), Severity::Error);
+                add(
+                    key,
+                    value,
+                    format!(
+                        "Explicit prompt caching is not supported for Bedrock {} models.",
+                        family.unwrap_or("unknown")
+                    ),
+                    Severity::Error,
+                );
                 continue;
             }
         }
