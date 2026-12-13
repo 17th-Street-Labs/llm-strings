@@ -89,6 +89,49 @@ const inputs = hosts.flatMap((host) =>
 for (const [routes, queries] of [
   [
     [
+      "openai/gpt-6.3-astra",
+      "openrouter/openai/gpt-6.3-astra:batch",
+      "vercel/openai/gpt-6.3-astra",
+    ],
+    [
+      "effort=none",
+      "effort=minimal",
+      "effort=max&max=128000",
+      "max_output_tokens=128001",
+      "service_tier=ultrafast",
+      "service_tier=fast",
+    ],
+  ],
+  [
+    [
+      "meta/muse-ember-1.1",
+      "openrouter/meta/muse-ember-1.1:free",
+      "vercel/meta/muse-ember-1.1",
+    ],
+    ["effort=none", "effort=max"],
+  ],
+  [
+    ["minimax/MiniMax-M4", "api.minimax.io/MiniMax-M3.1-Flash"],
+    [
+      "effort=none",
+      "effort=minimal",
+      "effort=max&max=4096",
+      "thinking=%7B%22type%22%3A%22disabled%22%7D",
+      "reasoning_split=false",
+      "n=2",
+    ],
+  ],
+  [
+    [
+      "openrouter/google/gemini-nano-banana-3",
+      "vercel/google/gemini-nano-banana-3",
+      "vercel/google/gemini-transcribe-1",
+      "vercel/google/gemini-transcribe-live-1",
+    ],
+    [""],
+  ],
+  [
+    [
       "meta/muse-wonder-1.0",
       "meta/muse-ember-1.0",
       "meta/muse-spark-1.3",

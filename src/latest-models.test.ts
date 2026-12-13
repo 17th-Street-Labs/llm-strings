@@ -640,3 +640,69 @@ describe("December model routes", () => {
     expect(normalize(config).config.params).toEqual({});
   });
 });
+
+describe("December 2026 model additions", () => {
+  it.each([
+    "openai/gpt-6.3-astra",
+    "openrouter/openai/gpt-6.3-astra:batch",
+    "vercel/openai/gpt-6.3-astra",
+  ])("enforces Astra 6.3 reasoning and output limits on %s", (route) => {
+    const url = `llm://${route}`;
+    expect(
+      validate(`${url}?effort=xhigh&max=128000`, { strict: true }),
+    ).toEqual([]);
+    for (const query of [
+      "effort=none",
+      "effort=minimal",
+      "max_output_tokens=128001",
+    ]) {
+      expect(validate(`${url}?${query}`)).toMatchObject([
+        { severity: "error" },
+      ]);
+    }
+  });
+
+  it("rejects Ultrafast for native Astra 6.3", () => {
+    const url = "llm://openai/gpt-6.3-astra";
+    expect(validate(`${url}?service_tier=ultrafast`)).toMatchObject([
+      { param: "service_tier", severity: "error" },
+    ]);
+    expect(validate(`${url}?service_tier=fast`, { strict: true })).toEqual([]);
+  });
+
+  it("enforces direct Muse Ember 1.1 reasoning", () => {
+    const url = "llm://meta/muse-ember-1.1";
+    expect(validate(`${url}?effort=max`, { strict: true })).toEqual([]);
+    expect(validate(`${url}?effort=none`)).toMatchObject([
+      { param: "reasoning_effort", severity: "error" },
+    ]);
+  });
+
+  it.each(["minimax", "api.minimax.io"])(
+    "normalizes MiniMax Chat Completions parameters through %s",
+    (host) => {
+      const url = `llm://${host}/MiniMax-M4`;
+      expect(normalize(parse(`${url}?max=4096&effort=max`))).toMatchObject({
+        provider: "minimax",
+        config: {
+          params: { max_completion_tokens: "4096", reasoning_effort: "max" },
+        },
+      });
+      expect(validate(`${url}?max=4096&effort=max`, { strict: true })).toEqual(
+        [],
+      );
+      expect(createAiSdkProviderOptions(url).provider).toBe("minimax");
+      for (const query of [
+        "effort=none",
+        "effort=minimal",
+        "reasoning_split=false",
+        "thinking=%7B%22type%22%3A%22disabled%22%7D",
+        "n=2",
+      ]) {
+        expect(validate(`${url}?${query}`)).toMatchObject([
+          { severity: "error" },
+        ]);
+      }
+    },
+  );
+});

@@ -97,7 +97,10 @@ def validate(connection_string: str, strict: bool = False) -> List[ValidationIss
         else set(PROVIDER_PARAMS[provider].values())
     )
 
-    is_glm53 = effective == "zai" and model.split("/")[-1].split(":")[0] == "glm-5.3"
+    leaf = model.split("/")[-1].split(":")[0]
+    is_astra63 = effective == "openai" and model_matches_family(leaf, "gpt-6.3-astra")
+    is_minimax_adaptive = provider == "minimax" and _fam(model, "minimax-m4", "minimax-m3.1-flash")
+    is_glm53 = effective == "zai" and leaf == "glm-5.3"
     is_kimi_k3 = effective == "moonshotai" and model_matches_family(model, "kimi-k3")
 
     def effort_value() -> Optional[str]:
@@ -115,7 +118,7 @@ def validate(connection_string: str, strict: bool = False) -> List[ValidationIss
 
     for key, value in params.items():
         if provider == "meta" and key == "reasoning_effort":
-            full_effort = model in ("muse-wonder-1.0", "muse-ember-1.0", "muse-spark-1.3")
+            full_effort = model in ("muse-wonder-1.0", "muse-ember-1.0", "muse-ember-1.1", "muse-spark-1.3")
             limited_effort = model in (
                 "muse-spark-1.1", "muse-spark-1.2",
                 "muse-spark-1.2-contributor", "muse-spark-1.3-contributor",
@@ -141,7 +144,7 @@ def validate(connection_string: str, strict: bool = False) -> List[ValidationIss
 
         if (
             effective == "openai"
-            and _fam(model, "gpt-6-astra", "gpt-6.1-sol", "gpt-6.2-astra", "gpt-6.2-sol")
+            and (is_astra63 or _fam(model, "gpt-6-astra", "gpt-6.1-sol", "gpt-6.2-astra", "gpt-6.2-sol"))
             and key == "reasoning_effort"
             and value not in ("low", "medium", "high", "xhigh", "max")
         ):
@@ -152,6 +155,28 @@ def validate(connection_string: str, strict: bool = False) -> List[ValidationIss
                 % (key, model, value),
             )
             continue
+
+        if is_astra63 and provider == "openai" and key == "service_tier" and value == "fast":
+            continue
+
+        if is_astra63 and (
+            (key in ("max_tokens", "max_completion_tokens", "max_output_tokens") and js_number(value) > 128_000)
+            or (provider == "openai" and key == "service_tier" and value == "ultrafast")
+        ):
+            add(key, value, f'Unsupported "{key}" for GPT-6.3 Astra.')
+            continue
+
+        if is_minimax_adaptive:
+            invalid = (
+                (key == "reasoning_effort" and value in ("none", "minimal"))
+                or (key == "reasoning_split" and value in ("false", "0"))
+            )
+            if key == "thinking":
+                _, setting = _try_json(value)
+                invalid = not isinstance(setting, dict) or setting.get("type") != "adaptive"
+            if invalid:
+                add(key, value, f'Unsupported "{key}" for this MiniMax model.')
+                continue
 
         if effective == "openai" and model_matches_family(model, "gpt-6.1-terra") and key == "reasoning_effort" and value == "minimal":
             add(key, value, 'GPT-6.1 Terra does not support "minimal" reasoning effort.')

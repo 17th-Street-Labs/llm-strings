@@ -127,8 +127,11 @@ pub fn validate(
         None => gateway_def.params.iter().map(|(_, v)| v.as_str()).collect(),
     };
 
-    let is_glm53 = effective == "zai"
-        && model.rsplit('/').next().and_then(|s| s.split(':').next()) == Some("glm-5.3");
+    let leaf = model.rsplit('/').next().and_then(|s| s.split(':').next()).unwrap_or("");
+    let is_astra63 = effective == "openai" && model_matches_family(leaf, "gpt-6.3-astra");
+    let is_minimax_adaptive = provider == "minimax" && ["minimax-m4", "minimax-m3.1-flash"]
+        .iter().any(|family| model_matches_family(model, family));
+    let is_glm53 = effective == "zai" && leaf == "glm-5.3";
     let is_kimi_k3 = effective == "moonshotai" && model_matches_family(model, "kimi-k3");
     let effort_val = config
         .params
@@ -162,7 +165,7 @@ pub fn validate(
         if provider == "meta" && key == "reasoning_effort" {
             let full_effort = matches!(
                 model,
-                "muse-wonder-1.0" | "muse-ember-1.0" | "muse-spark-1.3"
+                "muse-wonder-1.0" | "muse-ember-1.0" | "muse-ember-1.1" | "muse-spark-1.3"
             );
             let limited_effort = matches!(
                 model,
@@ -212,13 +215,34 @@ pub fn validate(
         };
 
         if effective == "openai"
-            && ["gpt-6-astra", "gpt-6.1-sol", "gpt-6.2-astra", "gpt-6.2-sol"]
+            && (is_astra63 || ["gpt-6-astra", "gpt-6.1-sol", "gpt-6.2-astra", "gpt-6.2-sol"]
                 .iter()
-                .any(|f| model_matches_family(model, f))
+                .any(|f| model_matches_family(model, f)))
             && key == "reasoning_effort"
             && !["low", "medium", "high", "xhigh", "max"].contains(&value)
         {
             add(key, value, format!("\"{key}\" must be one of [low, medium, high, xhigh, max] for {model}, got \"{value}\"."), Severity::Error);
+            continue;
+        }
+
+        if is_astra63 && provider == "openai" && key == "service_tier" && value == "fast" {
+            continue;
+        }
+
+        if is_astra63
+            && ((matches!(key, "max_tokens" | "max_completion_tokens" | "max_output_tokens") && to_number(value) > 128_000.0)
+                || (provider == "openai" && key == "service_tier" && value == "ultrafast"))
+        {
+            add(key, value, format!("Unsupported \"{key}\" for GPT-6.3 Astra."), Severity::Error);
+            continue;
+        }
+
+        if is_minimax_adaptive
+            && ((key == "reasoning_effort" && matches!(value, "none" | "minimal"))
+                || (key == "reasoning_split" && matches!(value, "false" | "0"))
+                || (key == "thinking" && json(value).and_then(|s| s.get("type").cloned()) != Some(Value::from("adaptive"))))
+        {
+            add(key, value, format!("Unsupported \"{key}\" for this MiniMax model."), Severity::Error);
             continue;
         }
 

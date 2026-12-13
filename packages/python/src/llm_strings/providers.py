@@ -105,6 +105,7 @@ def detect_provider(host: str) -> Optional[str]:
         return "google-vertex"
     table = [
         ("xai", ("xai", "x.ai", "api.x.ai")),
+        ("minimax", ("minimax", "api.minimax.io")),
         ("cloudflare", ("cloudflare", "api.cloudflare.com")),
         ("meta", ("meta", "meta.ai", "api.meta.ai")),
         ("groq", ("groq", "groq.com", "api.groq.com")),

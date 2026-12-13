@@ -134,6 +134,8 @@ func Validate(connectionString string, opts ValidateOptions) ([]ValidationIssue,
 		leaf = leaf[i+1:]
 	}
 	leaf, _, _ = strings.Cut(leaf, ":")
+	isAstra63 := effective == "openai" && ModelMatchesFamily(leaf, "gpt-6.3-astra")
+	isMiniMaxAdaptive := provider == "minimax" && anyFamily(model, "minimax-m4", "minimax-m3.1-flash")
 	isGlm53 := effective == "zai" && leaf == "glm-5.3"
 	isKimiK3 := effective == "moonshotai" && ModelMatchesFamily(model, "kimi-k3")
 	effortVal, ok := config.Params.Get("effort")
@@ -150,7 +152,7 @@ func Validate(connectionString string, opts ValidateOptions) ([]ValidationIssue,
 		value := config.Params.vals[key]
 
 		if provider == "meta" && key == "reasoning_effort" {
-			fullEffort := oneOf(model, "muse-wonder-1.0", "muse-ember-1.0", "muse-spark-1.3")
+			fullEffort := oneOf(model, "muse-wonder-1.0", "muse-ember-1.0", "muse-ember-1.1", "muse-spark-1.3")
 			limitedEffort := oneOf(model, "muse-spark-1.1", "muse-spark-1.2", "muse-spark-1.2-contributor", "muse-spark-1.3-contributor")
 			if (fullEffort && value == "none") || (limitedEffort && oneOf(value, "none", "max")) {
 				errAdd(key, value, fmt.Sprintf("Reasoning effort \"%s\" is not supported by %s.", value, model))
@@ -179,10 +181,34 @@ func Validate(connectionString string, opts ValidateOptions) ([]ValidationIssue,
 			gatewayOwn = gatewayDef.specs[key]
 		}
 
-		if effective == "openai" && anyFamily(model, "gpt-6-astra", "gpt-6.1-sol", "gpt-6.2-astra", "gpt-6.2-sol") && key == "reasoning_effort" &&
+		if effective == "openai" && (isAstra63 || anyFamily(model, "gpt-6-astra", "gpt-6.1-sol", "gpt-6.2-astra", "gpt-6.2-sol")) && key == "reasoning_effort" &&
 			!oneOf(value, "low", "medium", "high", "xhigh", "max") {
 			errAdd(key, value, fmt.Sprintf("\"%s\" must be one of [low, medium, high, xhigh, max] for %s, got \"%s\".", key, model, value))
 			continue
+		}
+
+		if isAstra63 && provider == "openai" && key == "service_tier" && value == "fast" {
+			continue
+		}
+
+		if isAstra63 && ((oneOf(key, "max_tokens", "max_completion_tokens", "max_output_tokens") && toNumber(value) > 128000) ||
+			(provider == "openai" && key == "service_tier" && value == "ultrafast")) {
+			errAdd(key, value, fmt.Sprintf("Unsupported %q for GPT-6.3 Astra.", key))
+			continue
+		}
+
+		if isMiniMaxAdaptive {
+			invalid := (key == "reasoning_effort" && oneOf(value, "none", "minimal")) ||
+				(key == "reasoning_split" && oneOf(value, "false", "0"))
+			if key == "thinking" {
+				setting, _ := parseJSON(value)
+				typ, _, _ := jsonType(setting)
+				invalid = typ != "adaptive"
+			}
+			if invalid {
+				errAdd(key, value, fmt.Sprintf("Unsupported %q for this MiniMax model.", key))
+				continue
+			}
 		}
 
 		if effective == "openai" && ModelMatchesFamily(model, "gpt-6.1-terra") && key == "reasoning_effort" && value == "minimal" {

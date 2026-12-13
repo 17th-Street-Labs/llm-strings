@@ -65,6 +65,8 @@ module LlmStrings
         end
 
       leaf = (model.split("/", -1).last || "").split(":", -1).first || ""
+      is_astra63 = effective == "openai" && P.model_matches_family?(leaf, "gpt-6.3-astra")
+      is_minimax_adaptive = provider == "minimax" && fam?(model, "minimax-m4", "minimax-m3.1-flash")
       is_glm53 = effective == "zai" && leaf == "glm-5.3"
       is_kimi_k3 = effective == "moonshotai" && P.model_matches_family?(model, "kimi-k3")
       effort_value = lambda do
@@ -79,7 +81,7 @@ module LlmStrings
 
       params.each do |key, value|
         if provider == "meta" && key == "reasoning_effort"
-          full_effort = %w[muse-wonder-1.0 muse-ember-1.0 muse-spark-1.3].include?(model)
+          full_effort = %w[muse-wonder-1.0 muse-ember-1.0 muse-ember-1.1 muse-spark-1.3].include?(model)
           limited_effort = %w[muse-spark-1.1 muse-spark-1.2 muse-spark-1.2-contributor muse-spark-1.3-contributor].include?(model)
           if (full_effort && value == "none") || (limited_effort && %w[none max].include?(value))
             add.call(key, value, "Reasoning effort \"#{value}\" is not supported by #{model}.")
@@ -100,11 +102,33 @@ module LlmStrings
         end
         gateway_own_spec = sub_provider && !sub_spec ? P::PARAM_SPECS[provider][key] : nil
 
-        if effective == "openai" && fam?(model, "gpt-6-astra", "gpt-6.1-sol", "gpt-6.2-astra", "gpt-6.2-sol") &&
+        if effective == "openai" && (is_astra63 || fam?(model, "gpt-6-astra", "gpt-6.1-sol", "gpt-6.2-astra", "gpt-6.2-sol")) &&
            key == "reasoning_effort" && !%w[low medium high xhigh max].include?(value)
           add.call(key, value,
                    "\"#{key}\" must be one of [low, medium, high, xhigh, max] for #{model}, got \"#{value}\".")
           next
+        end
+
+        next if is_astra63 && provider == "openai" && key == "service_tier" && value == "fast"
+
+        if is_astra63 &&
+           ((%w[max_tokens max_completion_tokens max_output_tokens].include?(key) && Js.number(value) > 128_000) ||
+            (provider == "openai" && key == "service_tier" && value == "ultrafast"))
+          add.call(key, value, "Unsupported \"#{key}\" for GPT-6.3 Astra.")
+          next
+        end
+
+        if is_minimax_adaptive
+          invalid = (key == "reasoning_effort" && %w[none minimal].include?(value)) ||
+                    (key == "reasoning_split" && %w[false 0].include?(value))
+          if key == "thinking"
+            _, setting = try_json(value)
+            invalid = !setting.is_a?(Hash) || setting["type"] != "adaptive"
+          end
+          if invalid
+            add.call(key, value, "Unsupported \"#{key}\" for this MiniMax model.")
+            next
+          end
         end
 
         if effective == "openai" && P.model_matches_family?(model, "gpt-6.1-terra") && key == "reasoning_effort" && value == "minimal"

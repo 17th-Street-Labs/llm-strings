@@ -70,6 +70,7 @@ export const PROVIDER_META: ProviderMeta[] = [
     color: "#f6821f",
   },
   { id: "meta", name: "Meta", host: "api.meta.ai", color: "#0866ff" },
+  { id: "minimax", name: "MiniMax", host: "api.minimax.io", color: "#8e60ed" },
   { id: "groq", name: "Groq", host: "api.groq.com", color: "#f55036" },
   { id: "fal", name: "Fal", host: "fal.run", color: "#111111" },
   {

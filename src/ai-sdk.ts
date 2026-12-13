@@ -39,6 +39,7 @@ const PROVIDER_OPTION_KEYS: Record<Provider, ProviderOptionsKey> = {
   xai: "xai",
   cloudflare: "cloudflare",
   meta: "meta",
+  minimax: "minimax",
   groq: "groq",
   fal: "fal",
   deepinfra: "deepinfra",
@@ -714,6 +715,8 @@ const PROVIDER_OPTION_HANDLERS: Record<
     }
   },
   meta: (options, key, value) => addOpenAiOption(options, key, value, "meta"),
+  // MiniMax chat options are available on the normalized request.
+  minimax: () => {},
   groq: (options, key, value) => addOpenAiOption(options, key, value, "groq"),
   fal: (options, key, value) =>
     addFlexibleProviderOption(options, "fal", key, value),

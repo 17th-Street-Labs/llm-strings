@@ -135,6 +135,7 @@ var hostRules = []struct {
 	domains  []string
 }{
 	{"xai", []string{"xai", "x.ai", "api.x.ai"}},
+	{"minimax", []string{"minimax", "api.minimax.io"}},
 	{"cloudflare", []string{"cloudflare", "api.cloudflare.com"}},
 	{"meta", []string{"meta", "meta.ai", "api.meta.ai"}},
 	{"groq", []string{"groq", "groq.com", "api.groq.com"}},

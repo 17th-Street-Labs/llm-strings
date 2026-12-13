@@ -141,10 +141,17 @@ export function validate(
     ? buildSubProviderKnownParams(provider, subProvider)
     : new Set(Object.values(PROVIDER_PARAMS[provider]));
 
+  const leaf = config.model.split("/").pop()?.split(":")[0] ?? "";
+  const isAstra63 =
+    effectiveProvider === "openai" && modelMatchesFamily(leaf, "gpt-6.3-astra");
+  const isMiniMaxAdaptive =
+    provider === "minimax" &&
+    ["minimax-m4", "minimax-m3.1-flash"].some((family) =>
+      modelMatchesFamily(config.model, family),
+    );
+
   // GLM variants have separate contracts; these rules target the flagship ID.
-  const isGlm53 =
-    effectiveProvider === "zai" &&
-    config.model.split("/").pop()?.split(":")[0] === "glm-5.3";
+  const isGlm53 = effectiveProvider === "zai" && leaf === "glm-5.3";
   const isKimiK3 =
     effectiveProvider === "moonshotai" &&
     modelMatchesFamily(config.model, "kimi-k3");
@@ -176,14 +183,17 @@ export function validate(
     if (
       provider === "meta" &&
       key === "reasoning_effort" &&
-      /^muse-(?:wonder-1\.0|ember-1\.0|spark-1\.(?:1|[23](?:-contributor)?))$/.test(
+      /^muse-(?:wonder-1\.0|ember-1\.[01]|spark-1\.(?:1|[23](?:-contributor)?))$/.test(
         config.model,
       ) &&
       (value === "none" ||
         (value === "max" &&
-          !["muse-wonder-1.0", "muse-ember-1.0", "muse-spark-1.3"].includes(
-            config.model,
-          )))
+          ![
+            "muse-wonder-1.0",
+            "muse-ember-1.0",
+            "muse-ember-1.1",
+            "muse-spark-1.3",
+          ].includes(config.model)))
     ) {
       issues.push({
         param: key,
@@ -218,9 +228,10 @@ export function validate(
 
     if (
       effectiveProvider === "openai" &&
-      ["gpt-6-astra", "gpt-6.1-sol", "gpt-6.2-astra", "gpt-6.2-sol"].some(
-        (family) => modelMatchesFamily(config.model, family),
-      ) &&
+      (isAstra63 ||
+        ["gpt-6-astra", "gpt-6.1-sol", "gpt-6.2-astra", "gpt-6.2-sol"].some(
+          (family) => modelMatchesFamily(config.model, family),
+        )) &&
       key === "reasoning_effort" &&
       !["low", "medium", "high", "xhigh", "max"].includes(value)
     ) {
@@ -229,6 +240,48 @@ export function validate(
         value,
         message: `"${key}" must be one of [low, medium, high, xhigh, max] for ${config.model}, got "${value}".`,
         severity: "error",
+      });
+      continue;
+    }
+
+    if (
+      isAstra63 &&
+      provider === "openai" &&
+      key === "service_tier" &&
+      value === "fast"
+    )
+      continue;
+
+    if (
+      isAstra63 &&
+      ((["max_tokens", "max_completion_tokens", "max_output_tokens"].includes(
+        key,
+      ) &&
+        Number(value) > 128_000) ||
+        (provider === "openai" &&
+          key === "service_tier" &&
+          value === "ultrafast"))
+    ) {
+      issues.push({
+        param: key,
+        value,
+        severity: "error",
+        message: `Unsupported "${key}" for GPT-6.3 Astra.`,
+      });
+      continue;
+    }
+
+    if (
+      isMiniMaxAdaptive &&
+      ((key === "reasoning_effort" && ["none", "minimal"].includes(value)) ||
+        (key === "thinking" && parseObjectType(value) !== "adaptive") ||
+        (key === "reasoning_split" && ["false", "0"].includes(value)))
+    ) {
+      issues.push({
+        param: key,
+        value,
+        severity: "error",
+        message: `Unsupported "${key}" for this MiniMax model.`,
       });
       continue;
     }
