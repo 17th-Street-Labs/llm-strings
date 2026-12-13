@@ -6,6 +6,15 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.13.0] — 2026-12-12
+
+### Added
+
+- GPT-6.3 Astra reasoning and output-limit validation, including native Fast mode.
+- Meta Muse Ember 1.1 reasoning validation and exact gateway model examples.
+- Direct MiniMax Chat Completions provider support for models such as MiniMax M4.
+- Connection examples for Nano Banana 3 and Gemini Transcribe and Transcribe Live 1.
+
 ## [1.12.0] — 2026-12-02
 
 ### Added

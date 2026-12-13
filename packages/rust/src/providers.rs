@@ -244,6 +244,7 @@ pub fn detect_provider(host: &str) -> Option<&'static str> {
     }
     let table: &[(&[&str], &'static str)] = &[
         (&["xai", "x.ai", "api.x.ai"], "xai"),
+        (&["minimax", "api.minimax.io"], "minimax"),
         (&["cloudflare", "api.cloudflare.com"], "cloudflare"),
         (&["meta", "meta.ai", "api.meta.ai"], "meta"),
         (&["groq", "groq.com", "api.groq.com"], "groq"),

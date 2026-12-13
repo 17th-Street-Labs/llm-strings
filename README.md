@@ -662,7 +662,7 @@ maps `auto` to `high` and `none` to `null`. Use the REST API for explicit
 [Workers AI compatibility](https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/)
 · [Cloudflare AI SDK options](https://developers.cloudflare.com/agents/models/ai-sdk/)
 
-Meta's direct IDs include `muse-wonder-1.0`, `muse-ember-1.0`, and
+Meta's direct IDs include `muse-wonder-1.0`, `muse-ember-1.1`, and
 `muse-spark-1.3`. OpenRouter lists Wonder and Ember as `meta/muse-wonder`
 and `meta/muse-ember`. Use `max_completion_tokens` for Meta Chat Completions.
 [Meta models](https://dev.meta.ai/docs/choose-a-model)
@@ -679,3 +679,22 @@ uses a 30-minute TTL.
 · [Prompt caching](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html)
 · [Kimi](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-1-highspeed.html)
 · [Nova 2.5 Sonic](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.html)
+
+For MiniMax's OpenAI-compatible Chat Completions API, use
+`llm://minimax/MiniMax-M4?effort=high&max=4096` with the client base URL
+`https://api.minimax.io/v1`. The token limit normalizes to
+`max_completion_tokens`. M4 requires adaptive thinking and returns reasoning
+separately from visible output.
+[MiniMax Chat Completions](https://platform.minimax.io/docs/api-reference/text-openai-api)
+
+Media model routes identify the model for the caller's image, transcription,
+or realtime client:
+
+| Operation                    | Connection string                                                                            |
+| ---------------------------- | -------------------------------------------------------------------------------------------- |
+| Image generation             | `llm://openrouter/google/gemini-nano-banana-3` or `llm://vercel/google/gemini-nano-banana-3` |
+| Recorded audio transcription | `llm://vercel/google/gemini-transcribe-1`                                                    |
+| Live transcription           | `llm://vercel/google/gemini-transcribe-live-1`                                               |
+
+[Vercel model catalog](https://ai-gateway.vercel.sh/v1/models)
+· [OpenRouter model catalog](https://openrouter.ai/api/v1/models)

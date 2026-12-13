@@ -34,6 +34,7 @@ module LlmStrings
 
     # [provider, domains] in the same order as the TypeScript detectProvider().
     TABLE1 = [
+      ["minimax", %w[minimax api.minimax.io]],
       ["cloudflare", %w[cloudflare api.cloudflare.com]],
       ["xai", %w[xai x.ai api.x.ai]], ["meta", %w[meta meta.ai api.meta.ai]],
       ["groq", %w[groq groq.com api.groq.com]], ["fal", %w[fal fal.run fal.ai]],

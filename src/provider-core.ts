@@ -11,6 +11,7 @@ export type Provider =
   | "vercel"
   | "xai"
   | "meta"
+  | "minimax"
   | "cloudflare"
   | "groq"
   | "fal"
@@ -297,6 +298,7 @@ export function detectProvider(host: string): Provider | undefined {
   if (hostMatches(host, "aiplatform.googleapis.com")) return "google-vertex";
   if (hostMatches(host, "xai", "x.ai", "api.x.ai")) return "xai";
   if (hostMatches(host, "meta", "meta.ai", "api.meta.ai")) return "meta";
+  if (hostMatches(host, "minimax", "api.minimax.io")) return "minimax";
   if (hostMatches(host, "cloudflare", "api.cloudflare.com"))
     return "cloudflare";
   if (hostMatches(host, "groq", "groq.com", "api.groq.com")) return "groq";
@@ -1465,6 +1467,21 @@ export const PROVIDER_DEFINITIONS: Record<Provider, ProviderDefinition> = {
   },
   xai: OPENAI_COMPATIBLE_DEF,
   meta: OPENAI_COMPATIBLE_DEF,
+  minimax: {
+    params: {
+      ...THINKING_COMPATIBLE_DEF.params,
+      max_tokens: "max_completion_tokens",
+      reasoning_split: "reasoning_split",
+    },
+    specs: {
+      ...THINKING_COMPATIBLE_DEF.specs,
+      n: { type: "number", min: 1, max: 1, description: "Completions count" },
+      reasoning_split: {
+        type: "boolean",
+        description: "Return reasoning separately from visible output",
+      },
+    },
+  },
   cloudflare: OPENAI_COMPATIBLE_DEF,
   groq: OPENAI_COMPATIBLE_DEF,
   fal: FAL_DEF,

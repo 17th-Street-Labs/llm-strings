@@ -616,19 +616,21 @@
         { id:"openrouter", name:"OpenRouter", host:"openrouter.ai",                           color:"#818cf8" },
         { id:"vercel",     name:"Vercel",     host:"gateway.ai.vercel.app",                   color:"#a0a0b0" },
         { id:"cloudflare", name:"Cloudflare Workers AI", host:"api.cloudflare.com", color:"#f6821f" },
+        { id:"minimax",    name:"MiniMax", host:"api.minimax.io", color:"#8e60ed" },
         { id:"meta",       name:"Meta",       host:"api.meta.ai",                             color:"#0866ff" },
       ];
 
       const MODELS = {
-        openai:     ["gpt-6.2-astra","gpt-6.2-sol","gpt-6-luna","gpt-6-sol"],
+        openai:     ["gpt-6.3-astra","gpt-6.2-astra","gpt-6.2-sol","gpt-6-luna","gpt-6-sol"],
         anthropic:  ["claude-fable-5-2","claude-opus-5-5","claude-sonnet-5-5","claude-haiku-5-5"],
         google:     ["gemini-4-neon","gemini-4-hydrogen","gemini-4-carbon","gemini-4-argon","gemini-3.6-flash","gemini-3.5-flash-lite"],
         mistral:    ["mistral-large-4","mistral-medium-latest","mistral-small-latest","codestral-latest","magistral-medium-latest"],
         cohere:     ["command-a-03-2025"],
         bedrock:    ["global.amazon.ergo-1.0","us.amazon.ergo-1.0","global.moonshotai.kimi-k3.1","global.xai.grok-4.7","amazon.nova-2-5-sonic","global.anthropic.claude-fable-5-2","anthropic.claude-opus-5-5","anthropic.claude-sonnet-5-5","anthropic.claude-haiku-5-5","amazon.nova-2-lite-v1:0","global.amazon.nova-2-lite-v1:0"],
-        openrouter: ["openai/gpt-6.2-sol","openai/gpt-6.2-astra","anthropic/claude-fable-5.2","anthropic/claude-sonnet-5.5","anthropic/claude-haiku-5.5","google/gemini-4-neon","google/gemini-3.8-flash","meta/muse-wonder","meta/muse-ember","meta/muse-spark-1.3","amazon/ergo-1.0","mistralai/mistral-large-4-0","deepseek/deepseek-v4.1-flash-1017","moonshotai/kimi-k3.1-pro","qwen/qwen4-max","z-ai/glm-5.3"],
-        vercel:     ["openai/gpt-6.2-sol","openai/gpt-6.2-astra","anthropic/claude-fable-5.2","anthropic/claude-sonnet-5.5","anthropic/claude-haiku-5.5","google/gemini-4-neon","google/gemini-3.8-flash","meta/muse-wonder-1.0","amazon/ergo-1.0","mistral/mistral-large-4","deepseek/deepseek-v4.1-flash-1017","moonshotai/kimi-k3.1-pro","alibaba/qwen4-max","zai/glm-5.3"],
-        meta:       ["muse-spark-1.3","muse-wonder-1.0","muse-ember-1.0"],
+        openrouter: ["openai/gpt-6.3-astra","openai/gpt-6.2-sol","openai/gpt-6.2-astra","anthropic/claude-fable-5.2","anthropic/claude-sonnet-5.5","anthropic/claude-haiku-5.5","google/gemini-4-neon","google/gemini-3.8-flash","meta/muse-wonder","meta/muse-ember-1.1:free","meta/muse-ember","meta/muse-spark-1.3","amazon/ergo-1.0","mistralai/mistral-large-4-0","deepseek/deepseek-v4.1-flash-1017","moonshotai/kimi-k3.1-pro","qwen/qwen4-max","z-ai/glm-5.3"],
+        vercel:     ["openai/gpt-6.3-astra","openai/gpt-6.2-sol","openai/gpt-6.2-astra","anthropic/claude-fable-5.2","anthropic/claude-sonnet-5.5","anthropic/claude-haiku-5.5","google/gemini-4-neon","google/gemini-3.8-flash","meta/muse-wonder-1.0","meta/muse-ember-1.1","amazon/ergo-1.0","mistral/mistral-large-4","deepseek/deepseek-v4.1-flash-1017","moonshotai/kimi-k3.1-pro","alibaba/qwen4-max","zai/glm-5.3"],
+        minimax:    ["MiniMax-M4","MiniMax-M3.1-Flash","MiniMax-M3"],
+        meta:       ["muse-spark-1.3","muse-wonder-1.0","muse-ember-1.1","muse-ember-1.0"],
         cloudflare: ["@cf/thinkingmachines/inkling-2-small","@cf/deepseek-ai/deepseek-v4.1-flash-1017","@cf/zai-org/glm-5.3","@cf/google/gemma-4-26b-a4b-it","@cf/qwen/qwen3.8-27b"],
       };
 
@@ -735,6 +737,11 @@
           stream:      { type:"boolean", def:false, desc:"Stream partial responses" },
           effort:      { type:"enum", values:["none","low","high","max"], def:"", desc:"Reasoning effort where supported by the model" },
         },
+        minimax: {
+          max_completion_tokens: { type:"number", min:1, def:4096, desc:"Maximum completion tokens" },
+          stream: { type:"boolean", def:false, desc:"Stream partial responses" },
+          effort: { type:"enum", values:["low","medium","high","xhigh","max"], def:"", desc:"Reasoning effort" },
+        },
         meta: {
           temperature:       { type:"number", min:0,  max:2,   def:0.7,      desc:"Controls randomness (0–2)" },
           max_tokens:        { type:"number", min:1,            def:4096,     desc:"Maximum output tokens" },
@@ -766,6 +773,7 @@
         if (h.includes("gateway.ai.vercel")) return "vercel";
         if (h.includes("amazonaws") || h.includes("bedrock")) return "bedrock";
         if (h === "cloudflare" || h === "api.cloudflare.com") return "cloudflare";
+        if (h === "minimax" || h === "api.minimax.io") return "minimax";
         if (h.includes("meta.ai")) return "meta";
         if (h.includes("openai")) return "openai";
         if (h.includes("anthropic") || h.includes("claude")) return "anthropic";
@@ -811,8 +819,24 @@
         return /^(?:(?:global|us)\.)?amazon\.ergo-1\.0$/.test((model || "").toLowerCase().split("/").pop());
       }
 
+      function isAstra63(provider, model) {
+        if (provider === "openai") return /^gpt-6\.3-astra(?:[.:-]|$)/.test(model);
+        return ["openrouter","vercel"].includes(provider) && /^openai\/gpt-6\.3-astra(?:[.:-]|$)/.test(model);
+      }
+
       function modelParamSpecs(provider, model) {
         const specs = PARAM_SPECS[provider] || {};
+        if (isAstra63(provider, model)) {
+          return {
+            ...specs,
+            max_tokens: { ...specs.max_tokens, max: 128000 },
+            effort: { ...specs.effort, values: ["low","medium","high","xhigh","max"] },
+          };
+        }
+        if (provider === "minimax" && model === "MiniMax-M3") {
+          const { effort, ...baseParams } = specs;
+          return baseParams;
+        }
         if (provider === "bedrock") {
           if (model === "amazon.nova-2-5-sonic") return {};
           if (isErgoModel(model)) {
@@ -885,7 +909,7 @@
 
       function ProviderIcon({ id, size=20 }) {
         const provider = PROVIDERS.find(p => p.id === id);
-        if (id === "cloudflare") return <span className="provider-logo-frame" aria-hidden="true">CF</span>;
+        if (id === "cloudflare" || id === "minimax") return <span className="provider-logo-frame" aria-hidden="true">{id === "cloudflare" ? "CF" : "MM"}</span>;
         const filename = id === "google" ? "google-lg.png" : `${id}.svg`;
         return <span className="provider-logo-frame"><img className="provider-logo" src={`./assets/providers/${filename}`} alt={provider ? `${provider.name} logo` : "Provider logo"} width={size} height={size} /></span>;
       }
