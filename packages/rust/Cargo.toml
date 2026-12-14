@@ -1,6 +1,6 @@
 [package]
 name = "llm-strings"
-version = "1.13.0"
+version = "1.13.1"
 edition = "2021"
 description = "Parse, normalize and validate LLM connection strings (llm://host/model?params)"
 license = "MIT"

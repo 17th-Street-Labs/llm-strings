@@ -6,6 +6,11 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.13.1] — 2026-12-14
+
+- Refresh the OpenRouter and Vercel AI Gateway presets to DeepSeek V4.1 Flash 1214.
+- Add Inworld STT-1, TTS-2, and TTS-2 Flash audio presets for Vercel AI Gateway.
+
 ## [1.13.0] — 2026-12-12
 
 ### Added

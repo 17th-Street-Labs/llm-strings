@@ -3,7 +3,7 @@
 Native Go port of [`llm-strings`](https://github.com/justsml/llm-strings): parse, build,
 normalize and validate LLM connection strings.
 
-With Go modules, run `go get github.com/justsml/llm-strings/packages/go@v1.13.0`.
+With Go modules, run `go get github.com/justsml/llm-strings/packages/go@v1.13.1`.
 
 ```
 llm://[label[:apiKey]@]host/model[?params]
