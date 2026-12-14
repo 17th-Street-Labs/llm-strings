@@ -687,14 +687,22 @@ For MiniMax's OpenAI-compatible Chat Completions API, use
 separately from visible output.
 [MiniMax Chat Completions](https://platform.minimax.io/docs/api-reference/text-openai-api)
 
+Use `llm://openrouter/deepseek/deepseek-v4.1-flash-1214` or
+`llm://vercel/deepseek/deepseek-v4.1-flash-1214` to select the versioned
+DeepSeek checkpoint. DeepSeek's own API serves it under
+`llm://deepseek/deepseek-flash`.
+[DeepSeek release notes](https://api-docs.deepseek.com/news/news261214/)
+
 Media model routes identify the model for the caller's image, transcription,
-or realtime client:
+speech generation, or realtime client:
 
 | Operation                    | Connection string                                                                            |
 | ---------------------------- | -------------------------------------------------------------------------------------------- |
 | Image generation             | `llm://openrouter/google/gemini-nano-banana-3` or `llm://vercel/google/gemini-nano-banana-3` |
 | Recorded audio transcription | `llm://vercel/google/gemini-transcribe-1`                                                    |
 | Live transcription           | `llm://vercel/google/gemini-transcribe-live-1`                                               |
+| Audio transcription          | `llm://vercel/inworld/inworld-stt-1`                                                         |
+| Speech generation            | `llm://vercel/inworld/inworld-tts-2` or `llm://vercel/inworld/inworld-tts-2-flash`           |
 
 [Vercel model catalog](https://ai-gateway.vercel.sh/v1/models)
 · [OpenRouter model catalog](https://openrouter.ai/api/v1/models)

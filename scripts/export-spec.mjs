@@ -89,6 +89,14 @@ const inputs = hosts.flatMap((host) =>
 for (const [routes, queries] of [
   [
     [
+      "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "vercel/deepseek/deepseek-v4.1-flash-1214",
+      "deepseek/deepseek-flash",
+    ],
+    ["effort=high&max=1024"],
+  ],
+  [
+    [
       "openai/gpt-6.3-astra",
       "openrouter/openai/gpt-6.3-astra:batch",
       "vercel/openai/gpt-6.3-astra",
@@ -127,6 +135,9 @@ for (const [routes, queries] of [
       "vercel/google/gemini-nano-banana-3",
       "vercel/google/gemini-transcribe-1",
       "vercel/google/gemini-transcribe-live-1",
+      "vercel/inworld/inworld-stt-1",
+      "vercel/inworld/inworld-tts-2",
+      "vercel/inworld/inworld-tts-2-flash",
     ],
     [""],
   ],
